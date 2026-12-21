@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cardone Ventures client growth</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#eceef2);--mut:light-dark(#565d6b,#a4abb8);--line:light-dark(#d9dce2,#2c323c);--up:light-dark(#0b4f8a,#5aa5ea);--down:light-dark(#c1121f,#f0626c);--soft:light-dark(#f3f5f8,#171c24)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;overflow-x:clip}
+section,header,footer{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+section>*,header>*,footer>*{max-width:1160px;margin-inline:auto}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.08;margin-block:0 14px;font-weight:600;text-wrap:balance}
+h2{font-size:clamp(23px,3vw,31px);line-height:1.15;margin-block:0 10px;font-weight:600;text-wrap:balance}
+h3{font-size:18px;line-height:1.3;margin:0 0 6px}
+p{margin-block:0 12px}header>p,section>p{max-width:1160px}header>p span,section>p span{display:block;max-width:70ch}
+a{color:var(--up)}.mut{color:var(--mut)}small,.note{font-size:14px;color:var(--mut)}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;border-block:1px solid var(--line);padding-block:18px;margin-block:22px 28px}
+.kpi b{display:block;font-size:clamp(25px,3.2vw,36px);line-height:1.1;font-weight:600}.kpi span{font-size:14px;color:var(--mut);display:block;margin-top:5px;line-height:1.4}
+.plot{position:relative}.plot svg{display:block;width:100%;overflow:visible}
+svg text{font:14px Literata,Georgia,serif;fill:var(--ink)}svg .m{fill:var(--mut);font-size:13px}
+.key{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;margin-block:0 10px}.key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px}.key .sq{border-radius:3px}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.45;padding:8px 11px;border-radius:6px;max-width:250px;z-index:3}
+.soft{background:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+select{font:16px Literata,Georgia,serif;height:44px;padding:0 12px;border:1px solid var(--mut);border-radius:6px;background:var(--bg);color:var(--ink);max-width:100%}
+select:focus-visible,g:focus-visible{outline:3px solid var(--up);outline-offset:2px}
+.recs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px clamp(24px,4vw,56px);margin-top:22px}.recs article{border-top:2px solid var(--ink);padding-top:14px}.recs p{margin-bottom:8px}
+.bar{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:12px;align-items:center;margin-block:8px;font-size:15px}.bar div{display:flex;align-items:center;gap:8px}.bar i{height:16px;border-radius:0 4px 4px 0;background:var(--up)}.bar i.f{background:var(--mut)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}th{font-weight:600;text-align:right;border-bottom:2px solid var(--ink);padding:8px 10px;vertical-align:bottom;line-height:1.25}td{text-align:right;border-bottom:1px solid var(--line);padding:9px 10px;white-space:nowrap}th:first-child,td:first-child{text-align:left;padding-left:0;white-space:normal;min-width:170px}
+@media(max-width:700px){.two,.recs{grid-template-columns:minmax(0,1fr)}.kpi{grid-template-columns:1fr 1fr}.bar{grid-template-columns:minmax(0,130px) minmax(0,1fr)}}
+@media print{:root{color-scheme:light}section,header,footer{padding:18px 24px}.two,.recs{grid-template-columns:1fr 1fr}.kpi{grid-template-columns:repeat(4,1fr)}section,footer,article,.plot,tr,.kpi{break-inside:avoid}.scroll{overflow:visible}h2{break-after:avoid}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head><body>
+<header>
+<h1>Every client grew revenue. Half also widened their margin.</h1>
+<p><span>I wanted to know how much of the growth in Cardone Ventures' client stories turned into profit. Twelve of the case studies share yearly revenue and profit, so I put them side by side.</span></p>
+<div class="kpi" id="kpi"></div>
+<h2>Profit margin, first to latest reported year</h2>
+<div class="key"><span><i style="border:2px solid var(--mut)"></i>First year</span><span><i style="background:var(--up)"></i>Latest year, margin up</span><span><i style="background:var(--down)"></i>Latest year, margin down</span></div>
+<div class="plot" id="dumb"></div>
+<p class="note">Profit divided by revenue. Projected 2023 figures are left out. First and latest years differ by client and are in the table below. Hover or tap a row for details.</p>
+</header>
+
+<section class="soft"><h2>Look at one client</h2>
+<p><span>Pick a client to see how revenue and profit moved each year. I start with Malek Service Company because its revenue more than doubled while profit went up and down.</span></p>
+<p><label for="client">Client </label><select id="client"></select></p>
+<div class="key"><span><i class="sq" style="background:var(--up)"></i>Reported</span><span><i class="sq" style="background:var(--down)"></i>Reported loss</span><span><i class="sq" style="border:2px dashed var(--mut)"></i>Projected by the case study</span></div>
+<div class="two"><div><h3>Revenue</h3><div class="plot" id="rev"></div></div><div><h3>Profit</h3><div class="plot" id="pro"></div></div></div>
+</section>
+
+<section><h2>The 2023 projections expect margin to double</h2>
+<p><span>Eleven of the 12 case studies include a 2023 projection. Added up, they expect 27% more revenue and 2.6 times the profit in one year. That is a big jump, and I couldn't find on these pages how 2023 turned out.</span></p>
+<div class="kpi" id="proj" style="margin-bottom:0"></div></section>
+
+<section class="soft"><h2>What I'd recommend</h2>
+<div class="recs">
+<article><h3>Show margin beside revenue on every client scorecard</h3><p>Six of the 12 clients grew revenue while their margin slipped. Three of those ended at a loss or within three points of zero. You wouldn't see that if you only looked at revenue.</p><p class="mut">I'd start with a monthly view for each client, with a flag when margin falls two months in a row.</p></article>
+<article><h3>Compare the 2023 projections with what happened</h3><p>I'd like to know how close these plans came. If the actual numbers are strong, they would also make better case studies than the projections do.</p><p class="mut">I'd start by collecting 2023 to 2025 actuals for these 11 clients, then publishing the ones they approve.</p></article>
+<article><h3>Use one template for client results</h3><p>The growth percentages cover five different time windows, so I couldn't compare clients until I recalculated them. Also, 78 of the 90 case study pages show no client details.</p><p class="mut">I'd start by picking one time window and one formula, then filling in or hiding the empty pages.</p></article>
+<article><h3>Connect marketing data to finance data</h3><p>The open marketing and sales roles mention HubSpot, Google Analytics and Databox. The finance roles mention NetSuite, SQL and Power BI. No role mentions tools from both groups, so I'm guessing the data sits apart too.</p><p class="mut">I'd start by agreeing on what counts as a lead, a client, revenue and margin, then matching clients between HubSpot and NetSuite.</p></article>
+</div></section>
+
+<section><h2>Tools named in the 16 open roles</h2>
+<p><span>I also checked the job board to see which tools the teams use. This is how many job descriptions mention each one.</span></p>
+<div class="key"><span><i class="sq" style="background:var(--up)"></i>Marketing and sales roles</span><span><i class="sq" style="background:var(--mut)"></i>Finance and strategy roles</span></div>
+<div id="tools"></div></section>
+
+<section class="soft"><h2>All 12 clients</h2><div class="scroll" tabindex="0" role="region" aria-label="Client table"><table id="tbl"><thead><tr><th>Client</th><th>Years</th><th>First revenue</th><th>Latest revenue</th><th>Growth a year</th><th>First margin</th><th>Latest margin</th><th>Change, points</th></tr></thead><tbody></tbody></table></div></section>
+
+<footer><h2>What to keep in mind</h2>
+<p><span>The company picked these 12 clients to feature, so they aren't a typical sample. I used the numbers as published and couldn't audit them. They also can't tell me how much of the growth came from working with Cardone Ventures.</span></p>
+<p><span>Growth a year is the compound rate from first to latest reported year. Christensen Automotive ends in 2021 because the business was sold in 2022.</span></p>
+<p><span>Sources: <a href="https://cardoneventures.com/case-studies/savy-sons-llc/">Cardone Ventures case studies</a> (each client name in the table links to its page) and the <a href="https://cardoneventures.com/careers/">Cardone Ventures job board</a>, both read on December 21, 2026. This is my own analysis, not a Cardone Ventures publication.</span></p></footer>
+<script>{
+const D=/*DATA*/,T=/*TOOLS*/;
+const $=i=>document.getElementById(i),up='var(--up)',dn='var(--down)';
+const money=v=>{const a=Math.abs(v),s=a>=1e6?(a/1e6).toFixed(a>=1e7?1:2).replace(/(\.\d)0$/,'$1')+'M':(a/1e3).toFixed(0)+'K';return(v<0?'−$':'$')+s};
+const pc=(v,d=1)=>(v<0?'−':'')+Math.abs(v).toFixed(d)+'%',pt=v=>(v<0?'−':'+')+Math.abs(v).toFixed(1);
+const med=a=>{a=[...a].sort((x,y)=>x-y);const n=a.length;return n%2?a[n>>1]:(a[n/2-1]+a[n/2])/2},sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
+const C=D.map(c=>{const r=c.y.filter(y=>!y[3]),a=r[0],b=r[r.length-1];return{...c,a,b,m0:a[2]/a[1]*100,m1:b[2]/b[1]*100,g:((b[1]/a[1])**(1/(b[0]-a[0]))-1)*100}}).map(c=>({...c,d:c.m1-c.m0})).sort((x,y)=>y.d-x.d);
+const k=(b,s)=>`<div><b>${b}</b><span>${s}</span></div>`;
+const r0=sum(C,c=>c.a[1]),r1=sum(C,c=>c.b[1]);
+$('kpi').innerHTML=k((r1/r0).toFixed(1)+'×',`combined revenue, from ${money(r0)} to ${money(r1)}`)+k(pc(med(C.map(c=>c.g)),0),'median revenue growth a year')+k(C.filter(c=>c.d>0).length+' of 12','clients with a higher margin than when they started')+k(pt(med(C.map(c=>c.d)))+' pts','median change in margin, so close to flat');
+const P=C.filter(c=>c.y.some(y=>y[3])),q=(yr,i)=>sum(P,c=>c.y.find(y=>y[0]===yr)[i]);
+$('proj').innerHTML=k(`${money(q(2022,1))} to ${money(q(2023,1))}`,'revenue, 2022 reported to 2023 projected')+k(`${money(q(2022,2))} to ${money(q(2023,2))}`,'profit')+k(`${pc(q(2022,2)/q(2022,1)*100)} to ${pc(q(2023,2)/q(2023,1)*100)}`,'combined margin')+k(P.filter(c=>{const y=c.y.find(v=>v[3]);return y[2]/y[1]*100>c.m1}).length+' of 11','clients projected to raise margin');
+const tipOn=(box,html,x,y)=>{let t=box.querySelector('.tip');if(!t){t=document.createElement('div');t.className='tip';box.append(t)}t.innerHTML=html;t.hidden=false;t.style.left=Math.max(0,Math.min(x+12,box.clientWidth-t.offsetWidth))+'px';t.style.top=y+16+'px'},tipOff=b=>{const t=b.querySelector('.tip');if(t)t.hidden=true};
+const hook=(box,sel,html)=>box.querySelectorAll(sel).forEach((g,i)=>{const s=e=>{const b=box.getBoundingClientRect(),r=g.getBoundingClientRect();tipOn(box,html(i),(e.clientX??r.left+r.width/2)-b.left,(e.clientY??r.top+r.height/2)-b.top)};g.addEventListener('pointermove',s);g.addEventListener('pointerdown',s);g.addEventListener('focus',s);g.addEventListener('pointerleave',()=>tipOff(box));g.addEventListener('blur',()=>tipOff(box))});
+function dumb(){const box=$('dumb'),W=box.clientWidth,n=W<620,L=n?8:285,R=n?14:70,h=n?50:35,H=C.length*h+30,x=v=>L+(v+14)/(40)*(W-L-R);
+let s=`<svg height="${H}" role="img" aria-label="First and latest profit margin for each of 12 clients">`;
+for(const t of [-10,0,10,20])s+=`<line x1="${x(t)}" x2="${x(t)}" y1="0" y2="${H-26}" stroke="var(${t?'--line':'--mut'})"/><text class="m" x="${x(t)}" y="${H-8}" text-anchor="middle">${t<0?'−10':t}%</text>`;
+C.forEach((c,i)=>{const y=i*h+(n?34:18),col=c.d>0?up:dn;s+=`<g tabindex="0" aria-label="${c.n}: ${pc(c.m0)} to ${pc(c.m1)}"><rect x="0" y="${i*h}" width="${W}" height="${h}" fill="transparent"/><text x="0" y="${n?i*h+17:y+5}">${c.n.replace(/&/g,'&amp;')}</text>${n?`<text x="${W}" y="${i*h+17}" text-anchor="end">${pt(c.d)}</text>`:`<text x="${W}" y="${y+5}" text-anchor="end">${pt(c.d)}</text>`}<line x1="${x(c.m0)}" x2="${x(c.m1)}" y1="${y}" y2="${y}" stroke="${col}" stroke-width="3"/><circle cx="${x(c.m0)}" cy="${y}" r="5.5" fill="var(--bg)" stroke="var(--mut)" stroke-width="2"/><circle cx="${x(c.m1)}" cy="${y}" r="7" fill="${col}" stroke="var(--bg)" stroke-width="2"/></g>`});
+box.innerHTML=s+'</svg>';hook(box,'g',i=>{const c=C[i];return`${c.n.replace(/&/g,'&amp;')}<br>${c.a[0]}: ${pc(c.m0)} margin on ${money(c.a[1])}<br>${c.b[0]}: ${pc(c.m1)} margin on ${money(c.b[1])}`})}
+function bars(id,i){const box=$(id),c=C[+$('client').value],W=box.clientWidth,H=230,vs=c.y.map(y=>y[i]),mx=Math.max(0,...vs),mn=Math.min(0,...vs),T=24,B=mn<0?48:26,sc=v=>T+(mx-v)/(mx-mn)*(H-T-B),bw=W/c.y.length,w=Math.min(64,bw-10);
+let s=`<svg height="${H}" role="img" aria-label="${id==='rev'?'Revenue':'Profit'} by year">`;c.y.forEach((y,j)=>{const v=y[i],X=j*bw+(bw-w)/2,a=Math.min(sc(v),sc(0)),hh=Math.max(1,Math.abs(sc(v)-sc(0)));s+=`<g><rect x="${j*bw}" y="0" width="${bw}" height="${H}" fill="transparent"/><rect x="${X}" y="${a}" width="${w}" height="${hh}" rx="3" ${y[3]?'fill="none" stroke="var(--mut)" stroke-width="2" stroke-dasharray="5 4"':`fill="${v<0?dn:up}"`}/><text x="${X+w/2}" y="${v<0?a+hh+17:a-7}" text-anchor="middle">${money(v)}</text><text class="m" x="${X+w/2}" y="${H-6}" text-anchor="middle">${y[0]}</text></g>`});
+box.innerHTML=s+`<line x1="0" x2="${W}" y1="${sc(0)}" y2="${sc(0)}" stroke="var(--mut)"/></svg>`;hook(box,'g',j=>{const y=c.y[j];return`${y[0]}${y[3]?' projected':''}<br>Revenue ${money(y[1])}<br>Profit ${money(y[2])}<br>Margin ${pc(y[2]/y[1]*100)}`})}
+$('client').innerHTML=C.map((c,i)=>`<option value="${i}">${c.n.replace(/&/g,'&amp;')}</option>`).join('');$('client').value=C.findIndex(c=>c.n.startsWith('Malek'));
+const ex=()=>{bars('rev',1);bars('pro',2)};$('client').addEventListener('change',ex);
+const mxT=Math.max(...T.map(t=>t[1]));$('tools').innerHTML=T.map(t=>`<div class="bar"><span>${t[0]}</span><div><i class="${t[2]?'f':''}" style="width:${t[1]/mxT*85}%"></i>${t[1]}</div></div>`).join('');
+$('tbl').tBodies[0].innerHTML=C.map(c=>`<tr><td><a href="https://cardoneventures.com/case-studies/${c.s}/">${c.n.replace(/&/g,'&amp;')}</a></td><td>${c.a[0]}–${c.b[0]}</td><td>${money(c.a[1])}</td><td>${money(c.b[1])}</td><td>${pc(c.g,0)}</td><td>${pc(c.m0)}</td><td>${pc(c.m1)}</td><td>${pt(c.d)}</td></tr>`).join('');
+const draw=()=>{dumb();ex()};let lw=0;const ro=new ResizeObserver(()=>{const w=$('dumb').clientWidth;if(w!==lw){lw=w;draw()}});ro.observe($('dumb'));draw();
+}</script></body></html>
