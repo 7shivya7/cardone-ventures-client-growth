@@ -8,12 +8,22 @@ To see it, open `index.html` in a browser. There's a PDF version in `docs/`.
 
 ## The data
 
-Everything comes from public pages, read on December 21, 2026.
+Everything comes from public pages, read on December 21, 2026 and checked again on December 22.
 
 - `data/client_results.csv`: revenue and profit for each client by year. Each row is marked reported or projected and links to its source page. The `sector` column is my own label.
 - `data/case_study_pages.csv`: all 90 case study pages, and whether each one shows client numbers.
-- `data/open_roles.csv`: the 16 jobs on their job board, with posting dates and pay ranges.
-- `data/job_tools.csv`: which of those jobs mention which data tools.
+- `data/open_roles.csv`: the 16 jobs on their job board, with posting dates, pay ranges and a link to each posting.
+- `data/job_tools.csv`: which of those jobs mention which data tools. I only looked for the tools listed in the file.
+- `data/growth_windows.csv`: the years each case study uses for its growth percentage.
+
+## What I used
+
+- **Type of project:** descriptive data analysis and a business intelligence dashboard
+- **Languages:** Python 3, JavaScript, HTML and CSS
+- **Libraries:** none. The Python scripts use the standard library, and the charts are plain JavaScript and SVG
+- **Data format:** CSV
+- **Platform:** a static web page that runs in any modern browser, with the code on GitHub
+- **Tools:** Google Chrome to read the source pages and make the PDF, Git for version control, and Google Fonts for the Literata typeface
 
 ## The code
 
@@ -25,6 +35,14 @@ python3 scripts/build.py
 
 You only need Python 3. If you change the data, the charts, table and headline numbers update, but the written text doesn't, so check it too.
 
+## Check my results
+
+```
+python3 scripts/check_results.py
+```
+
+This recalculates the headline numbers and the figures in the written text from the CSV files, and stops if one doesn't match. To check the data itself, follow the source link on any row.
+
 ## How I calculated things
 
 - Margin is profit divided by revenue.
@@ -34,4 +52,12 @@ You only need Python 3. If you change the data, the charts, table and headline n
 
 The company picked these clients to feature, so they aren't a typical sample. I used the numbers as published and couldn't audit them. They also can't tell me how much of the growth came from working with Cardone Ventures.
 
+The case studies round their figures, so margins are approximate. The recommendations are my opinion. The idea that marketing and finance data sit apart is a guess from the job descriptions, not something I could confirm. Job postings also come and go, so those links may stop working.
+
 Sources: [case studies](https://cardoneventures.com/case-studies/savy-sons-llc/) and the job board linked from their [careers page](https://cardoneventures.com/careers/). This is my own analysis, not a Cardone Ventures publication.
+
+## Can you reuse this?
+
+Please don't reuse the data or the results. The client figures belong to Cardone Ventures and its clients, and I don't have permission to license them to anyone else. The results describe 12 hand-picked clients on the dates above, so they shouldn't be applied to other companies or used for business or investment decisions.
+
+I haven't added a license to the code either, so please ask me before you use it.
