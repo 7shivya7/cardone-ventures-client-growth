@@ -1,38 +1,41 @@
-# Reads the CSVs in data/, drops them into the template and writes index.html.
-# Run it with: python3 scripts/build.py
-import csv
+# Combines the data with the page in src/ and writes index.html
 import json
-from pathlib import Path
+from collections import Counter
 
-ROOT = Path(__file__).resolve().parent.parent
-FINANCE_TOOLS = {"Excel", "SQL", "Python", "Power BI, Tableau or Looker", "NetSuite"}
-
-
-def rows(name):
-    with open(ROOT / "data" / name, newline="", encoding="utf-8") as f:
-        return list(csv.DictReader(f))
+from project import ROOT, read_csv
 
 
-def clients():
-    # group the rows by client; each year becomes [year, revenue, profit, is_projected]
-    out = {}
-    for r in rows("client_results.csv"):
-        c = out.setdefault(r["client"], {"n": r["client"], "s": r["source_url"].rstrip("/").split("/")[-1], "y": []})
-        c["y"].append([int(r["year"]), int(r["revenue_usd"]), int(r["profit_usd"]), int(r["status"] == "projected")])
-    return list(out.values())
+def get_clients():
+    clients = {}
+    for row in read_csv("client_results.csv"):
+        client = clients.setdefault(row["client"], {"name": row["client"], "url": row["source_url"], "years": []})
+        client["years"].append({
+            "year": int(row["year"]),
+            "revenue": int(row["revenue_usd"]),
+            "profit": int(row["profit_usd"]),
+            "projected": row["status"] == "projected",
+        })
+    return list(clients.values())
 
 
-def tools():
-    # count how many roles mention each tool; the last value picks the bar color
-    count = {}
-    for r in rows("job_tools.csv"):
-        count[r["tool"]] = count.get(r["tool"], 0) + 1
-    return [[t, n, int(t in FINANCE_TOOLS)] for t, n in count.items()]
+def get_tools():
+    counts = Counter((row["tool"], row["team"]) for row in read_csv("job_tools.csv"))
+    return [{"name": tool, "team": team, "roles": roles} for (tool, team), roles in counts.items()]
 
 
-html = (ROOT / "src" / "template.html").read_text(encoding="utf-8")
-html = html.replace("/*DATA*/", json.dumps(clients())).replace("/*TOOLS*/", json.dumps(tools()))
+def read_source(name):
+    return (ROOT / "src" / name).read_text(encoding="utf-8").strip()
+
+
+script = read_source("charts.js")
+script = script.replace("/* CLIENTS */", json.dumps(get_clients()))
+script = script.replace("/* TOOLS */", json.dumps(get_tools()))
+
+page = read_source("template.html")
+page = page.replace("/* STYLES */", read_source("style.css"))
+page = page.replace("/* SCRIPT */", script)
+
 # newline="\n" keeps the file identical on Windows, Mac and Linux
 with open(ROOT / "index.html", "w", newline="\n", encoding="utf-8") as f:
-    f.write(html)
+    f.write(page + "\n")
 print("Wrote index.html")

@@ -1,23 +1,23 @@
-tool,role
-HubSpot,Sr. Paid Media Specialist
-HubSpot,Digital Marketing Manager
-HubSpot,B2B Sales Representative
-HubSpot,Marketing Consultant
-HubSpot,Client Success Representative
-Google Analytics,Sr. Paid Media Specialist
-Google Analytics,Digital Marketing Manager
-Google Analytics,Marketing Consultant
-Databox,Sr. Paid Media Specialist
-Databox,Digital Marketing Manager
-Excel,Sr. FP&A Manager
-Excel,SMB Client Finance Advisor
-Excel,Director of Business Strategy & Performance
-Excel,Financial Services Consultant
-SQL,Sr. FP&A Manager
-SQL,FP&A Manager
-Python,Sr. FP&A Manager
-Python,FP&A Manager
-"Power BI, Tableau or Looker",Sr. FP&A Manager
-"Power BI, Tableau or Looker",FP&A Manager
-NetSuite,Sr. FP&A Manager
-NetSuite,FP&A Manager
+tool,team,role
+HubSpot,marketing,Sr. Paid Media Specialist
+HubSpot,marketing,Digital Marketing Manager
+HubSpot,marketing,B2B Sales Representative
+HubSpot,marketing,Marketing Consultant
+HubSpot,marketing,Client Success Representative
+Google Analytics,marketing,Sr. Paid Media Specialist
+Google Analytics,marketing,Digital Marketing Manager
+Google Analytics,marketing,Marketing Consultant
+Databox,marketing,Sr. Paid Media Specialist
+Databox,marketing,Digital Marketing Manager
+Excel,finance,Sr. FP&A Manager
+Excel,finance,SMB Client Finance Advisor
+Excel,finance,Director of Business Strategy & Performance
+Excel,finance,Financial Services Consultant
+SQL,finance,Sr. FP&A Manager
+SQL,finance,FP&A Manager
+Python,finance,Sr. FP&A Manager
+Python,finance,FP&A Manager
+"Power BI, Tableau or Looker",finance,Sr. FP&A Manager
+"Power BI, Tableau or Looker",finance,FP&A Manager
+NetSuite,finance,Sr. FP&A Manager
+NetSuite,finance,FP&A Manager

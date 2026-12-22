@@ -1,65 +1,71 @@
-# Recalculates the headline numbers and the figures in the text from the CSVs in data/.
-# Stops with an error if one doesn't match. Run it with: python3 scripts/check_results.py
-import csv
-from pathlib import Path
+# Recalculates the headline numbers and the figures in the text from the CSVs in data/
 from statistics import median
 
-DATA = Path(__file__).resolve().parent.parent / "data"
-MARKETING = {"HubSpot", "Google Analytics", "Databox"}
-
-
-def rows(name):
-    with open(DATA / name, newline="", encoding="utf-8") as f:
-        return list(csv.DictReader(f))
+from project import read_csv
 
 
 def check(claim, actual, expected):
-    print(f"{'ok ' if actual == expected else 'BAD'} {claim}: {actual}")
     if actual != expected:
-        raise SystemExit(f"Expected {expected}")
+        raise SystemExit(f"{claim}: got {actual}, but the dashboard says {expected}")
+    print(f"ok  {claim}: {actual}")
 
 
+def margin(year):
+    return year["profit"] / year["revenue"] * 100
+
+
+def total(years):
+    years = list(years)
+    return {key: sum(y[key] for y in years) for key in ("revenue", "profit")}
+
+
+def yearly_growth(first, latest):
+    return ((latest["revenue"] / first["revenue"]) ** (1 / (latest["year"] - first["year"])) - 1) * 100
+
+
+# Rows are in year order, so the first and last reported rows are the first and latest years
 reported, projected = {}, {}
-for r in rows("client_results.csv"):
-    value = (int(r["year"]), int(r["revenue_usd"]), int(r["profit_usd"]))
-    if r["status"] == "projected":
-        projected[r["client"]] = value
+for row in read_csv("client_results.csv"):
+    year = {"year": int(row["year"]), "revenue": int(row["revenue_usd"]), "profit": int(row["profit_usd"])}
+    if row["status"] == "projected":
+        projected[row["client"]] = year
     else:
-        reported.setdefault(r["client"], []).append(value)
+        reported.setdefault(row["client"], []).append(year)
 
-first = {c: min(v) for c, v in reported.items()}
-last = {c: max(v) for c, v in reported.items()}
-margin = lambda v: v[2] / v[1] * 100
-change = {c: margin(last[c]) - margin(first[c]) for c in reported}
-growth = [(last[c][1] / first[c][1]) ** (1 / (last[c][0] - first[c][0])) - 1 for c in reported]
-total = lambda values, i: sum(v[i] for v in values)
+pairs = [(years[0], years[-1]) for years in reported.values()]
+changes = [margin(latest) - margin(first) for first, latest in pairs]
+before = sum(first["revenue"] for first, _ in pairs)
+after = sum(latest["revenue"] for _, latest in pairs)
 
-check("clients with published figures", len(reported), 12)
-check("clients that grew revenue", sum(last[c][1] > first[c][1] for c in reported), 12)
-check("clients with a higher margin", sum(d > 0 for d in change.values()), 6)
-check("combined revenue, first year ($M)", round(total(first.values(), 1) / 1e6, 1), 47.5)
-check("combined revenue, latest year ($M)", round(total(last.values(), 1) / 1e6, 1), 122.5)
-check("combined revenue multiple", round(total(last.values(), 1) / total(first.values(), 1), 1), 2.6)
-check("median revenue growth a year (%)", round(median(growth) * 100), 42)
-check("median change in margin (points)", round(median(change.values()), 1), 0.1)
-check("margin slipped, ending at a loss or under 3%", sum(change[c] < 0 and margin(last[c]) < 3 for c in reported), 3)
+check("Clients with published figures", len(pairs), 12)
+check("Clients that grew revenue", sum(latest["revenue"] > first["revenue"] for first, latest in pairs), 12)
+check("Clients with a higher margin", sum(change > 0 for change in changes), 6)
+check("Lower margin, ending under 3% or at a loss",
+      sum(change < 0 and margin(latest) < 3 for change, (_, latest) in zip(changes, pairs)), 3)
+check("Combined revenue in the first year, $M", round(before / 1e6, 1), 47.5)
+check("Combined revenue in the latest year, $M", round(after / 1e6, 1), 122.5)
+check("Combined revenue multiple", round(after / before, 1), 2.6)
+check("Median revenue growth a year, %", round(median(yearly_growth(*pair) for pair in pairs)), 42)
+check("Median change in margin, points", round(median(changes), 1), 0.1)
 
-base = [last[c] for c in projected]
-check("clients with a 2023 projection", len(projected), 11)
-check("projected revenue rise (%)", round((total(projected.values(), 1) / total(base, 1) - 1) * 100), 27)
-check("projected profit multiple", round(total(projected.values(), 2) / total(base, 2), 1), 2.6)
-check("combined margin 2022 (%)", round(total(base, 2) / total(base, 1) * 100, 1), 7.6)
-check("combined margin 2023 projected (%)", round(total(projected.values(), 2) / total(projected.values(), 1) * 100, 1), 15.7)
-check("clients projected to raise margin", sum(margin(v) > margin(last[c]) for c, v in projected.items()), 10)
+actual_2022 = total(reported[client][-1] for client in projected)
+planned_2023 = total(projected.values())
+check("Clients with a 2023 projection", len(projected), 11)
+check("Projected revenue increase, %", round((planned_2023["revenue"] / actual_2022["revenue"] - 1) * 100), 27)
+check("Projected profit multiple", round(planned_2023["profit"] / actual_2022["profit"], 1), 2.6)
+check("Combined margin in 2022, %", round(margin(actual_2022), 1), 7.6)
+check("Combined margin projected for 2023, %", round(margin(planned_2023), 1), 15.7)
+check("Clients projected to raise margin",
+      sum(margin(plan) > margin(reported[client][-1]) for client, plan in projected.items()), 10)
 
-pages = rows("case_study_pages.csv")
-check("case study pages", len(pages), 90)
-check("pages with no client details", sum(p["has_client_figures"] == "no" for p in pages), 78)
-check("different growth windows", len({r["published_growth_window"] for r in rows("growth_windows.csv")}), 5)
+pages = read_csv("case_study_pages.csv")
+check("Case study pages", len(pages), 90)
+check("Pages with no client details", sum(page["has_client_figures"] == "no" for page in pages), 78)
+check("Different growth windows", len({row["published_growth_window"] for row in read_csv("growth_windows.csv")}), 5)
 
-by_role = {}
-for r in rows("job_tools.csv"):
-    by_role.setdefault(r["role"], set()).add(r["tool"])
-check("open roles", len(rows("open_roles.csv")), 16)
-check("roles naming tools from both groups", sum(bool(t & MARKETING) and bool(t - MARKETING) for t in by_role.values()), 0)
+teams_by_role = {}
+for row in read_csv("job_tools.csv"):
+    teams_by_role.setdefault(row["role"], set()).add(row["team"])
+check("Open roles", len(read_csv("open_roles.csv")), 16)
+check("Roles naming tools from both teams", sum(len(teams) > 1 for teams in teams_by_role.values()), 0)
 print("Everything matches.")

@@ -13,7 +13,7 @@ Everything comes from public pages, read on December 21, 2026 and checked again 
 - `data/client_results.csv`: revenue and profit for each client by year. Each row is marked reported or projected and links to its source page. The `sector` column is my own label.
 - `data/case_study_pages.csv`: all 90 case study pages, and whether each one shows client numbers.
 - `data/open_roles.csv`: the 16 jobs on their job board, with posting dates, pay ranges and a link to each posting.
-- `data/job_tools.csv`: which of those jobs mention which data tools. I only looked for the tools listed in the file.
+- `data/job_tools.csv`: which of those jobs mention which data tools. The `team` column is my own grouping, and I only looked for the tools listed in the file.
 - `data/growth_windows.csv`: the years each case study uses for its growth percentage.
 
 ## What I used
@@ -38,7 +38,7 @@ python3 scripts/build.py
 
 Then open `index.html` in a browser. On Windows, type `py` instead of `python3`. You can also download the ZIP from GitHub instead of using Git.
 
-`scripts/build.py` puts the data into `src/template.html` and writes `index.html`. With the same data, you get exactly the same page as mine. If you change the data, the charts, table and headline numbers update, but the written text doesn't, so check it too.
+`scripts/build.py` combines the data with the page in `src/` and writes `index.html`. In `src/`, `template.html` has the text, `style.css` the look and `charts.js` the calculations and charts. With the same data, you get exactly the same page as mine. If you change the data, the charts, table and headline numbers update, but the written text doesn't, so check it too.
 
 The page works offline. It only uses the internet to load its font, and without that it shows a standard one.
 

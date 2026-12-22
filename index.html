@@ -3,32 +3,313 @@
 <title>Cardone Ventures client growth</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#eceef2);--mut:light-dark(#565d6b,#a4abb8);--line:light-dark(#d9dce2,#2c323c);--up:light-dark(#0b4f8a,#5aa5ea);--down:light-dark(#c1121f,#f0626c);--soft:light-dark(#f3f5f8,#171c24)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;overflow-x:clip}
-section,header,footer{padding:clamp(28px,4vw,56px) max(5vw,16px)}
-section>*,header>*,footer>*{max-width:1160px;margin-inline:auto}
-h1{font-size:clamp(32px,5vw,50px);line-height:1.08;margin-block:0 14px;font-weight:600;text-wrap:balance}
-h2{font-size:clamp(23px,3vw,31px);line-height:1.15;margin-block:0 10px;font-weight:600;text-wrap:balance}
-h3{font-size:18px;line-height:1.3;margin:0 0 6px}
-p{margin-block:0 12px}header>p,section>p{max-width:1160px}header>p span,section>p span{display:block;max-width:70ch}
-a{color:var(--up)}.mut{color:var(--mut)}small,.note{font-size:14px;color:var(--mut)}
-.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;border-block:1px solid var(--line);padding-block:18px;margin-block:22px 28px}
-.kpi b{display:block;font-size:clamp(25px,3.2vw,36px);line-height:1.1;font-weight:600}.kpi span{font-size:14px;color:var(--mut);display:block;margin-top:5px;line-height:1.4}
-.plot{position:relative}.plot svg{display:block;width:100%;overflow:visible}
-svg text{font:14px Literata,Georgia,serif;fill:var(--ink)}svg .m{fill:var(--mut);font-size:13px}
-.key{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;margin-block:0 10px}.key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px}.key .sq{border-radius:3px}
-.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.45;padding:8px 11px;border-radius:6px;max-width:250px;z-index:3}
-.soft{background:var(--soft)}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
-select{font:16px Literata,Georgia,serif;height:44px;padding:0 12px;border:1px solid var(--mut);border-radius:6px;background:var(--bg);color:var(--ink);max-width:100%}
-select:focus-visible,g:focus-visible{outline:3px solid var(--up);outline-offset:2px}
-.recs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px clamp(24px,4vw,56px);margin-top:22px}.recs article{border-top:2px solid var(--ink);padding-top:14px}.recs p{margin-bottom:8px}
-.bar{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:12px;align-items:center;margin-block:8px;font-size:15px}.bar div{display:flex;align-items:center;gap:8px}.bar i{height:16px;border-radius:0 4px 4px 0;background:var(--up)}.bar i.f{background:var(--mut)}
-.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}th{font-weight:600;text-align:right;border-bottom:2px solid var(--ink);padding:8px 10px;vertical-align:bottom;line-height:1.25}td{text-align:right;border-bottom:1px solid var(--line);padding:9px 10px;white-space:nowrap}th:first-child,td:first-child{text-align:left;padding-left:0;white-space:normal;min-width:170px}
-@media(max-width:700px){.two,.recs{grid-template-columns:minmax(0,1fr)}.kpi{grid-template-columns:1fr 1fr}.bar{grid-template-columns:minmax(0,130px) minmax(0,1fr)}}
-@media print{:root{color-scheme:light}section,header,footer{padding:18px 24px}.two,.recs{grid-template-columns:1fr 1fr}.kpi{grid-template-columns:repeat(4,1fr)}section,footer,article,.plot,tr,.kpi{break-inside:avoid}.scroll{overflow:visible}h2{break-after:avoid}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff,#0f1217);
+  --ink: light-dark(#10131a,#eceef2);
+  --mut: light-dark(#565d6b,#a4abb8);
+  --line: light-dark(#d9dce2,#2c323c);
+  --up: light-dark(#0b4f8a,#5aa5ea);
+  --down: light-dark(#c1121f,#f0626c);
+  --soft: light-dark(#f3f5f8,#171c24);
+}
+
+:root[data-theme=light] {
+  color-scheme: light;
+}
+
+:root[data-theme=dark] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.55 Literata,Georgia,serif;
+  overflow-x: clip;
+}
+
+section, header, footer {
+  padding: clamp(28px,4vw,56px) max(5vw,16px);
+}
+
+section>*, header>*, footer>* {
+  max-width: 1160px;
+  margin-inline: auto;
+}
+
+h1 {
+  font-size: clamp(32px,5vw,50px);
+  line-height: 1.08;
+  margin-block: 0 14px;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(23px,3vw,31px);
+  line-height: 1.15;
+  margin-block: 0 10px;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+h3 {
+  font-size: 18px;
+  line-height: 1.3;
+  margin: 0 0 6px;
+}
+
+p {
+  margin-block: 0 12px;
+}
+
+header>p, section>p {
+  max-width: 1160px;
+}
+
+header>p span, section>p span {
+  display: block;
+  max-width: 70ch;
+}
+
+a {
+  color: var(--up);
+}
+
+.mut {
+  color: var(--mut);
+}
+
+small, .note {
+  font-size: 14px;
+  color: var(--mut);
+}
+
+.kpi {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 20px;
+  border-block: 1px solid var(--line);
+  padding-block: 18px;
+  margin-block: 22px 28px;
+}
+
+.kpi b {
+  display: block;
+  font-size: clamp(25px,3.2vw,36px);
+  line-height: 1.1;
+  font-weight: 600;
+}
+
+.kpi span {
+  font-size: 14px;
+  color: var(--mut);
+  display: block;
+  margin-top: 5px;
+  line-height: 1.4;
+}
+
+.plot {
+  position: relative;
+}
+
+.plot svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+svg text {
+  font: 14px Literata,Georgia,serif;
+  fill: var(--ink);
+}
+
+svg .m {
+  fill: var(--mut);
+  font-size: 13px;
+}
+
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  font-size: 14px;
+  margin-block: 0 10px;
+}
+
+.key i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-right: 7px;
+  vertical-align: -1px;
+}
+
+.key .sq {
+  border-radius: 3px;
+}
+
+.tip {
+  position: absolute;
+  pointer-events: none;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 14px;
+  line-height: 1.45;
+  padding: 8px 11px;
+  border-radius: 6px;
+  max-width: 250px;
+  z-index: 3;
+}
+
+.soft {
+  background: var(--soft);
+}
+
+.two {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  gap: clamp(24px,4vw,56px);
+}
+
+select {
+  font: 16px Literata,Georgia,serif;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--mut);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--ink);
+  max-width: 100%;
+}
+
+select:focus-visible, g:focus-visible {
+  outline: 3px solid var(--up);
+  outline-offset: 2px;
+}
+
+.recs {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  gap: 28px clamp(24px,4vw,56px);
+  margin-top: 22px;
+}
+
+.recs article {
+  border-top: 2px solid var(--ink);
+  padding-top: 14px;
+}
+
+.recs p {
+  margin-bottom: 8px;
+}
+
+.bar {
+  display: grid;
+  grid-template-columns: minmax(0,190px) minmax(0,1fr);
+  gap: 12px;
+  align-items: center;
+  margin-block: 8px;
+  font-size: 15px;
+}
+
+.bar div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bar i {
+  height: 16px;
+  border-radius: 0 4px 4px 0;
+  background: var(--up);
+}
+
+.bar i.finance {
+  background: var(--mut);
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+th {
+  font-weight: 600;
+  text-align: right;
+  border-bottom: 2px solid var(--ink);
+  padding: 8px 10px;
+  vertical-align: bottom;
+  line-height: 1.25;
+}
+
+td {
+  text-align: right;
+  border-bottom: 1px solid var(--line);
+  padding: 9px 10px;
+  white-space: nowrap;
+}
+
+th:first-child, td:first-child {
+  text-align: left;
+  padding-left: 0;
+  white-space: normal;
+  min-width: 170px;
+}
+
+@media(max-width:700px) {
+  .two, .recs {
+    grid-template-columns: minmax(0,1fr);
+  }
+  .kpi {
+    grid-template-columns: 1fr 1fr;
+  }
+  .bar {
+    grid-template-columns: minmax(0,130px) minmax(0,1fr);
+  }
+}
+
+@media print {
+  :root {
+    color-scheme: light;
+  }
+  section, header, footer {
+    padding: 18px 24px;
+  }
+  .two, .recs {
+    grid-template-columns: 1fr 1fr;
+  }
+  .kpi {
+    grid-template-columns: repeat(4,1fr);
+  }
+  section, footer, article, .plot, tr, .kpi {
+    break-inside: avoid;
+  }
+  .scroll {
+    overflow: visible;
+  }
+  h2 {
+    break-after: avoid;
+  }
+  * {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
 </style></head><body>
 <header>
 <h1>Every client grew revenue. Half also widened their margin.</h1>
@@ -70,31 +351,218 @@ select:focus-visible,g:focus-visible{outline:3px solid var(--up);outline-offset:
 <p><span>The company picked these 12 clients to feature, so they aren't a typical sample. I used the numbers as published and couldn't audit them. They also can't tell me how much of the growth came from working with Cardone Ventures.</span></p>
 <p><span>Growth a year is the compound rate from first to latest reported year. Christensen Automotive ends in 2021 because the business was sold in 2022.</span></p>
 <p><span>Sources: <a href="https://cardoneventures.com/case-studies/savy-sons-llc/">Cardone Ventures case studies</a> (each client name in the table links to its page) and the <a href="https://cardoneventures.com/careers/">Cardone Ventures job board</a>, both read on December 21, 2026. This is my own analysis, not a Cardone Ventures publication.</span></p></footer>
-<script>{
-const D=[{"n": "Certified Fleet Services", "s": "certified-fleet-services", "y": [[2019, 3200000, 498000, 0], [2020, 3490000, 901000, 0], [2021, 4850000, 665000, 0], [2022, 7340000, 871000, 0], [2023, 9400000, 1600000, 1]]}, {"n": "Aquatica Pools and Spas", "s": "aquatica-pools-and-spas", "y": [[2019, 3000000, 491000, 0], [2020, 8500000, 807000, 0], [2021, 20100000, 1300000, 0], [2022, 25300000, 4100000, 0], [2023, 27000000, 7700000, 1]]}, {"n": "MetrixData360", "s": "metrixdata360", "y": [[2020, 1300000, -130000, 0], [2021, 2700000, 428000, 0], [2022, 3600000, 856000, 0], [2023, 7500000, 2700000, 1]]}, {"n": "Malek Service Company", "s": "malek-service-company", "y": [[2019, 6100000, 57000, 0], [2020, 6500000, -107000, 0], [2021, 12700000, 275000, 0], [2022, 14600000, -558000, 0], [2023, 17700000, 407000, 1]]}, {"n": "General Air Conditioning & Plumbing", "s": "general-air-conditioning-plumbing", "y": [[2021, 11200000, -113000, 0], [2022, 12900000, 640000, 0], [2023, 15000000, 1600000, 1]]}, {"n": "Elkhorn Lawn Care", "s": "elkhorn-lawn-care", "y": [[2019, 2500000, 108000, 0], [2020, 2700000, 153000, 0], [2021, 3400000, 208000, 0], [2022, 4200000, 485000, 0], [2023, 8000000, 1000000, 1]]}, {"n": "Silver Lining Herbal Equine Supplements", "s": "silver-lining-herbal-equine-supplements", "y": [[2020, 2900000, 556000, 0], [2021, 3400000, 453000, 0], [2022, 3300000, 503000, 0], [2023, 5000000, 840000, 1]]}, {"n": "Savy & Sons", "s": "savy-sons-llc", "y": [[2019, 2800000, -12200, 0], [2020, 4300000, 346600, 0], [2021, 4650000, 266800, 0], [2022, 7130000, 1070000, 0], [2023, 12300000, 3400000, 1]]}, {"n": "Precision Landscaping and Irrigation", "s": "precision-landscaping-and-irrigation", "y": [[2019, 1100000, 100000, 0], [2020, 1600000, 199000, 0], [2021, 3100000, 488000, 0], [2022, 4300000, 653000, 0], [2023, 5200000, 655000, 1]]}, {"n": "Christensen Automotive", "s": "christensen-automotive", "y": [[2019, 4400000, 299000, 0], [2020, 7100000, 350000, 0], [2021, 13900000, -608000, 0]]}, {"n": "Acker Bradbury Construction", "s": "acker-bradbury-construction", "y": [[2020, 8600000, -258000, 0], [2021, 18200000, 295000, 0], [2022, 18700000, -481000, 0], [2023, 22100000, 1400000, 1]]}, {"n": "Lavender Landscape Design Co.", "s": "lavender-landscape-design-co", "y": [[2019, 410000, 10000, 0], [2020, 3600000, 15000, 0], [2021, 6600000, -35000, 0], [2022, 7200000, 151000, 0], [2023, 8200000, 240000, 1]]}],T=[["HubSpot", 5, 0], ["Google Analytics", 3, 0], ["Databox", 2, 0], ["Excel", 4, 1], ["SQL", 2, 1], ["Python", 2, 1], ["Power BI, Tableau or Looker", 2, 1], ["NetSuite", 2, 1]];
-const $=i=>document.getElementById(i),up='var(--up)',dn='var(--down)';
-const money=v=>{const a=Math.abs(v),s=a>=1e6?(a/1e6).toFixed(a>=1e7?1:2).replace(/(\.\d)0$/,'$1')+'M':(a/1e3).toFixed(0)+'K';return(v<0?'−$':'$')+s};
-const pc=(v,d=1)=>(v<0?'−':'')+Math.abs(v).toFixed(d)+'%',pt=v=>(v<0?'−':'+')+Math.abs(v).toFixed(1);
-const med=a=>{a=[...a].sort((x,y)=>x-y);const n=a.length;return n%2?a[n>>1]:(a[n/2-1]+a[n/2])/2},sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
-const C=D.map(c=>{const r=c.y.filter(y=>!y[3]),a=r[0],b=r[r.length-1];return{...c,a,b,m0:a[2]/a[1]*100,m1:b[2]/b[1]*100,g:((b[1]/a[1])**(1/(b[0]-a[0]))-1)*100}}).map(c=>({...c,d:c.m1-c.m0})).sort((x,y)=>y.d-x.d);
-const k=(b,s)=>`<div><b>${b}</b><span>${s}</span></div>`;
-const r0=sum(C,c=>c.a[1]),r1=sum(C,c=>c.b[1]);
-$('kpi').innerHTML=k((r1/r0).toFixed(1)+'×',`combined revenue, from ${money(r0)} to ${money(r1)}`)+k(pc(med(C.map(c=>c.g)),0),'median revenue growth a year')+k(C.filter(c=>c.d>0).length+' of 12','clients with a higher margin than when they started')+k(pt(med(C.map(c=>c.d)))+' pts','median change in margin, so close to flat');
-const P=C.filter(c=>c.y.some(y=>y[3])),q=(yr,i)=>sum(P,c=>c.y.find(y=>y[0]===yr)[i]);
-$('proj').innerHTML=k(`${money(q(2022,1))} to ${money(q(2023,1))}`,'revenue, 2022 reported to 2023 projected')+k(`${money(q(2022,2))} to ${money(q(2023,2))}`,'profit')+k(`${pc(q(2022,2)/q(2022,1)*100)} to ${pc(q(2023,2)/q(2023,1)*100)}`,'combined margin')+k(P.filter(c=>{const y=c.y.find(v=>v[3]);return y[2]/y[1]*100>c.m1}).length+' of 11','clients projected to raise margin');
-const tipOn=(box,html,x,y)=>{let t=box.querySelector('.tip');if(!t){t=document.createElement('div');t.className='tip';box.append(t)}t.innerHTML=html;t.hidden=false;t.style.left=Math.max(0,Math.min(x+12,box.clientWidth-t.offsetWidth))+'px';t.style.top=y+16+'px'},tipOff=b=>{const t=b.querySelector('.tip');if(t)t.hidden=true};
-const hook=(box,sel,html)=>box.querySelectorAll(sel).forEach((g,i)=>{const s=e=>{const b=box.getBoundingClientRect(),r=g.getBoundingClientRect();tipOn(box,html(i),(e.clientX??r.left+r.width/2)-b.left,(e.clientY??r.top+r.height/2)-b.top)};g.addEventListener('pointermove',s);g.addEventListener('pointerdown',s);g.addEventListener('focus',s);g.addEventListener('pointerleave',()=>tipOff(box));g.addEventListener('blur',()=>tipOff(box))});
-function dumb(){const box=$('dumb'),W=box.clientWidth,n=W<620,L=n?8:285,R=n?14:70,h=n?50:35,H=C.length*h+30,x=v=>L+(v+14)/(40)*(W-L-R);
-let s=`<svg height="${H}" role="img" aria-label="First and latest profit margin for each of 12 clients">`;
-for(const t of [-10,0,10,20])s+=`<line x1="${x(t)}" x2="${x(t)}" y1="0" y2="${H-26}" stroke="var(${t?'--line':'--mut'})"/><text class="m" x="${x(t)}" y="${H-8}" text-anchor="middle">${t<0?'−10':t}%</text>`;
-C.forEach((c,i)=>{const y=i*h+(n?34:18),col=c.d>0?up:dn;s+=`<g tabindex="0" aria-label="${c.n}: ${pc(c.m0)} to ${pc(c.m1)}"><rect x="0" y="${i*h}" width="${W}" height="${h}" fill="transparent"/><text x="0" y="${n?i*h+17:y+5}">${c.n.replace(/&/g,'&amp;')}</text>${n?`<text x="${W}" y="${i*h+17}" text-anchor="end">${pt(c.d)}</text>`:`<text x="${W}" y="${y+5}" text-anchor="end">${pt(c.d)}</text>`}<line x1="${x(c.m0)}" x2="${x(c.m1)}" y1="${y}" y2="${y}" stroke="${col}" stroke-width="3"/><circle cx="${x(c.m0)}" cy="${y}" r="5.5" fill="var(--bg)" stroke="var(--mut)" stroke-width="2"/><circle cx="${x(c.m1)}" cy="${y}" r="7" fill="${col}" stroke="var(--bg)" stroke-width="2"/></g>`});
-box.innerHTML=s+'</svg>';hook(box,'g',i=>{const c=C[i];return`${c.n.replace(/&/g,'&amp;')}<br>${c.a[0]}: ${pc(c.m0)} margin on ${money(c.a[1])}<br>${c.b[0]}: ${pc(c.m1)} margin on ${money(c.b[1])}`})}
-function bars(id,i){const box=$(id),c=C[+$('client').value],W=box.clientWidth,H=230,vs=c.y.map(y=>y[i]),mx=Math.max(0,...vs),mn=Math.min(0,...vs),T=24,B=mn<0?48:26,sc=v=>T+(mx-v)/(mx-mn)*(H-T-B),bw=W/c.y.length,w=Math.min(64,bw-10);
-let s=`<svg height="${H}" role="img" aria-label="${id==='rev'?'Revenue':'Profit'} by year">`;c.y.forEach((y,j)=>{const v=y[i],X=j*bw+(bw-w)/2,a=Math.min(sc(v),sc(0)),hh=Math.max(1,Math.abs(sc(v)-sc(0)));s+=`<g><rect x="${j*bw}" y="0" width="${bw}" height="${H}" fill="transparent"/><rect x="${X}" y="${a}" width="${w}" height="${hh}" rx="3" ${y[3]?'fill="none" stroke="var(--mut)" stroke-width="2" stroke-dasharray="5 4"':`fill="${v<0?dn:up}"`}/><text x="${X+w/2}" y="${v<0?a+hh+17:a-7}" text-anchor="middle">${money(v)}</text><text class="m" x="${X+w/2}" y="${H-6}" text-anchor="middle">${y[0]}</text></g>`});
-box.innerHTML=s+`<line x1="0" x2="${W}" y1="${sc(0)}" y2="${sc(0)}" stroke="var(--mut)"/></svg>`;hook(box,'g',j=>{const y=c.y[j];return`${y[0]}${y[3]?' projected':''}<br>Revenue ${money(y[1])}<br>Profit ${money(y[2])}<br>Margin ${pc(y[2]/y[1]*100)}`})}
-$('client').innerHTML=C.map((c,i)=>`<option value="${i}">${c.n.replace(/&/g,'&amp;')}</option>`).join('');$('client').value=C.findIndex(c=>c.n.startsWith('Malek'));
-const ex=()=>{bars('rev',1);bars('pro',2)};$('client').addEventListener('change',ex);
-const mxT=Math.max(...T.map(t=>t[1]));$('tools').innerHTML=T.map(t=>`<div class="bar"><span>${t[0]}</span><div><i class="${t[2]?'f':''}" style="width:${t[1]/mxT*85}%"></i>${t[1]}</div></div>`).join('');
-$('tbl').tBodies[0].innerHTML=C.map(c=>`<tr><td><a href="https://cardoneventures.com/case-studies/${c.s}/">${c.n.replace(/&/g,'&amp;')}</a></td><td>${c.a[0]}–${c.b[0]}</td><td>${money(c.a[1])}</td><td>${money(c.b[1])}</td><td>${pc(c.g,0)}</td><td>${pc(c.m0)}</td><td>${pc(c.m1)}</td><td>${pt(c.d)}</td></tr>`).join('');
-const draw=()=>{dumb();ex()};let lw=0;const ro=new ResizeObserver(()=>{const w=$('dumb').clientWidth;if(w!==lw){lw=w;draw()}});ro.observe($('dumb'));draw();
-}</script></body></html>
+<script>
+const clients = [{"name": "Certified Fleet Services", "url": "https://cardoneventures.com/case-studies/certified-fleet-services/", "years": [{"year": 2019, "revenue": 3200000, "profit": 498000, "projected": false}, {"year": 2020, "revenue": 3490000, "profit": 901000, "projected": false}, {"year": 2021, "revenue": 4850000, "profit": 665000, "projected": false}, {"year": 2022, "revenue": 7340000, "profit": 871000, "projected": false}, {"year": 2023, "revenue": 9400000, "profit": 1600000, "projected": true}]}, {"name": "Aquatica Pools and Spas", "url": "https://cardoneventures.com/case-studies/aquatica-pools-and-spas/", "years": [{"year": 2019, "revenue": 3000000, "profit": 491000, "projected": false}, {"year": 2020, "revenue": 8500000, "profit": 807000, "projected": false}, {"year": 2021, "revenue": 20100000, "profit": 1300000, "projected": false}, {"year": 2022, "revenue": 25300000, "profit": 4100000, "projected": false}, {"year": 2023, "revenue": 27000000, "profit": 7700000, "projected": true}]}, {"name": "MetrixData360", "url": "https://cardoneventures.com/case-studies/metrixdata360/", "years": [{"year": 2020, "revenue": 1300000, "profit": -130000, "projected": false}, {"year": 2021, "revenue": 2700000, "profit": 428000, "projected": false}, {"year": 2022, "revenue": 3600000, "profit": 856000, "projected": false}, {"year": 2023, "revenue": 7500000, "profit": 2700000, "projected": true}]}, {"name": "Malek Service Company", "url": "https://cardoneventures.com/case-studies/malek-service-company/", "years": [{"year": 2019, "revenue": 6100000, "profit": 57000, "projected": false}, {"year": 2020, "revenue": 6500000, "profit": -107000, "projected": false}, {"year": 2021, "revenue": 12700000, "profit": 275000, "projected": false}, {"year": 2022, "revenue": 14600000, "profit": -558000, "projected": false}, {"year": 2023, "revenue": 17700000, "profit": 407000, "projected": true}]}, {"name": "General Air Conditioning & Plumbing", "url": "https://cardoneventures.com/case-studies/general-air-conditioning-plumbing/", "years": [{"year": 2021, "revenue": 11200000, "profit": -113000, "projected": false}, {"year": 2022, "revenue": 12900000, "profit": 640000, "projected": false}, {"year": 2023, "revenue": 15000000, "profit": 1600000, "projected": true}]}, {"name": "Elkhorn Lawn Care", "url": "https://cardoneventures.com/case-studies/elkhorn-lawn-care/", "years": [{"year": 2019, "revenue": 2500000, "profit": 108000, "projected": false}, {"year": 2020, "revenue": 2700000, "profit": 153000, "projected": false}, {"year": 2021, "revenue": 3400000, "profit": 208000, "projected": false}, {"year": 2022, "revenue": 4200000, "profit": 485000, "projected": false}, {"year": 2023, "revenue": 8000000, "profit": 1000000, "projected": true}]}, {"name": "Silver Lining Herbal Equine Supplements", "url": "https://cardoneventures.com/case-studies/silver-lining-herbal-equine-supplements/", "years": [{"year": 2020, "revenue": 2900000, "profit": 556000, "projected": false}, {"year": 2021, "revenue": 3400000, "profit": 453000, "projected": false}, {"year": 2022, "revenue": 3300000, "profit": 503000, "projected": false}, {"year": 2023, "revenue": 5000000, "profit": 840000, "projected": true}]}, {"name": "Savy & Sons", "url": "https://cardoneventures.com/case-studies/savy-sons-llc/", "years": [{"year": 2019, "revenue": 2800000, "profit": -12200, "projected": false}, {"year": 2020, "revenue": 4300000, "profit": 346600, "projected": false}, {"year": 2021, "revenue": 4650000, "profit": 266800, "projected": false}, {"year": 2022, "revenue": 7130000, "profit": 1070000, "projected": false}, {"year": 2023, "revenue": 12300000, "profit": 3400000, "projected": true}]}, {"name": "Precision Landscaping and Irrigation", "url": "https://cardoneventures.com/case-studies/precision-landscaping-and-irrigation/", "years": [{"year": 2019, "revenue": 1100000, "profit": 100000, "projected": false}, {"year": 2020, "revenue": 1600000, "profit": 199000, "projected": false}, {"year": 2021, "revenue": 3100000, "profit": 488000, "projected": false}, {"year": 2022, "revenue": 4300000, "profit": 653000, "projected": false}, {"year": 2023, "revenue": 5200000, "profit": 655000, "projected": true}]}, {"name": "Christensen Automotive", "url": "https://cardoneventures.com/case-studies/christensen-automotive/", "years": [{"year": 2019, "revenue": 4400000, "profit": 299000, "projected": false}, {"year": 2020, "revenue": 7100000, "profit": 350000, "projected": false}, {"year": 2021, "revenue": 13900000, "profit": -608000, "projected": false}]}, {"name": "Acker Bradbury Construction", "url": "https://cardoneventures.com/case-studies/acker-bradbury-construction/", "years": [{"year": 2020, "revenue": 8600000, "profit": -258000, "projected": false}, {"year": 2021, "revenue": 18200000, "profit": 295000, "projected": false}, {"year": 2022, "revenue": 18700000, "profit": -481000, "projected": false}, {"year": 2023, "revenue": 22100000, "profit": 1400000, "projected": true}]}, {"name": "Lavender Landscape Design Co.", "url": "https://cardoneventures.com/case-studies/lavender-landscape-design-co/", "years": [{"year": 2019, "revenue": 410000, "profit": 10000, "projected": false}, {"year": 2020, "revenue": 3600000, "profit": 15000, "projected": false}, {"year": 2021, "revenue": 6600000, "profit": -35000, "projected": false}, {"year": 2022, "revenue": 7200000, "profit": 151000, "projected": false}, {"year": 2023, "revenue": 8200000, "profit": 240000, "projected": true}]}];
+const tools = [{"name": "HubSpot", "team": "marketing", "roles": 5}, {"name": "Google Analytics", "team": "marketing", "roles": 3}, {"name": "Databox", "team": "marketing", "roles": 2}, {"name": "Excel", "team": "finance", "roles": 4}, {"name": "SQL", "team": "finance", "roles": 2}, {"name": "Python", "team": "finance", "roles": 2}, {"name": "Power BI, Tableau or Looker", "team": "finance", "roles": 2}, {"name": "NetSuite", "team": "finance", "roles": 2}];
+
+const BLUE = "var(--up)";
+const RED = "var(--down)";
+const GREY = "var(--mut)";
+
+const byId = (id) => document.getElementById(id);
+const sum = (values) => values.reduce((total, v) => total + v, 0);
+const margin = (year) => (year.profit / year.revenue) * 100;
+const safe = (text) => text.replace(/&/g, "&amp;");
+
+function median(values) {
+  const sorted = [...values].sort((a, b) => a - b);
+  const middle = sorted.length / 2;
+  return sorted.length % 2 ? sorted[Math.floor(middle)] : (sorted[middle - 1] + sorted[middle]) / 2;
+}
+
+// Formatting: $1.3M, 24.5% and +6.1
+const minus = (v) => (v < 0 ? "−" : "");
+const percent = (v, digits = 1) => `${minus(v)}${Math.abs(v).toFixed(digits)}%`;
+const points = (v) => `${minus(v) || "+"}${Math.abs(v).toFixed(1)}`;
+
+function money(v) {
+  const size = Math.abs(v);
+  if (size < 1e6) return `${minus(v)}$${(size / 1e3).toFixed(0)}K`;
+  const millions = (size / 1e6).toFixed(size < 1e7 ? 2 : 1);
+  return `${minus(v)}$${millions.replace(/(\.\d)0$/, "$1")}M`;
+}
+
+// Compare each client's first and latest reported year
+for (const client of clients) {
+  const reported = client.years.filter((y) => !y.projected);
+  client.first = reported[0];
+  client.latest = reported[reported.length - 1];
+  client.projection = client.years.find((y) => y.projected);
+  client.change = margin(client.latest) - margin(client.first);
+  const yearsApart = client.latest.year - client.first.year;
+  client.growth = ((client.latest.revenue / client.first.revenue) ** (1 / yearsApart) - 1) * 100;
+}
+clients.sort((a, b) => b.change - a.change);
+
+function showNumbers(id, items) {
+  byId(id).innerHTML = items.map(([number, label]) => `<div><b>${number}</b><span>${label}</span></div>`).join("");
+}
+
+function showHeadlines() {
+  const before = sum(clients.map((c) => c.first.revenue));
+  const after = sum(clients.map((c) => c.latest.revenue));
+  showNumbers("kpi", [
+    [`${(after / before).toFixed(1)}×`, `combined revenue, from ${money(before)} to ${money(after)}`],
+    [percent(median(clients.map((c) => c.growth)), 0), "median revenue growth a year"],
+    [`${clients.filter((c) => c.change > 0).length} of ${clients.length}`, "clients with a higher margin than when they started"],
+    [`${points(median(clients.map((c) => c.change)))} pts`, "median change in margin, so close to flat"],
+  ]);
+}
+
+function showProjections() {
+  const group = clients.filter((c) => c.projection);
+  const add = (years) => ({ revenue: sum(years.map((y) => y.revenue)), profit: sum(years.map((y) => y.profit)) });
+  const before = add(group.map((c) => c.latest));
+  const after = add(group.map((c) => c.projection));
+  const higher = group.filter((c) => margin(c.projection) > margin(c.latest));
+  showNumbers("proj", [
+    [`${money(before.revenue)} to ${money(after.revenue)}`, "revenue, 2022 reported to 2023 projected"],
+    [`${money(before.profit)} to ${money(after.profit)}`, "profit"],
+    [`${percent(margin(before))} to ${percent(margin(after))}`, "combined margin"],
+    [`${higher.length} of ${group.length}`, "clients projected to raise margin"],
+  ]);
+}
+
+// Puts a chart on the page. Each <g> in it is one row or bar with its own tooltip.
+function showChart(box, height, label, shapes, tooltips) {
+  box.innerHTML = `<svg height="${height}" role="img" aria-label="${label}">${shapes}</svg><div class="tip" hidden></div>`;
+  const tip = box.querySelector(".tip");
+  const hide = () => (tip.hidden = true);
+
+  box.querySelectorAll("g").forEach((group, i) => {
+    const show = (event) => {
+      const frame = box.getBoundingClientRect();
+      const target = group.getBoundingClientRect();
+      const x = (event.clientX ?? target.left + target.width / 2) - frame.left;
+      const y = (event.clientY ?? target.top + target.height / 2) - frame.top;
+      tip.innerHTML = tooltips[i];
+      tip.hidden = false;
+      tip.style.left = `${Math.max(0, Math.min(x + 12, box.clientWidth - tip.offsetWidth))}px`;
+      tip.style.top = `${y + 16}px`;
+    };
+    for (const name of ["pointermove", "pointerdown", "focus"]) group.addEventListener(name, show);
+    for (const name of ["pointerleave", "blur"]) group.addEventListener(name, hide);
+  });
+}
+
+function drawMargins() {
+  const box = byId("dumb");
+  const width = box.clientWidth;
+  const narrow = width < 620; // on a phone, names sit above the lines
+  const left = narrow ? 8 : 285;
+  const right = narrow ? 14 : 70;
+  const rowHeight = narrow ? 50 : 35;
+  const height = clients.length * rowHeight + 30;
+  const x = (value) => left + ((value + 14) / 40) * (width - left - right); // axis runs from -14% to 26%
+
+  const grid = [-10, 0, 10, 20].map((value) => `
+    <line x1="${x(value)}" x2="${x(value)}" y1="0" y2="${height - 26}" stroke="${value ? "var(--line)" : GREY}"/>
+    <text class="m" x="${x(value)}" y="${height - 8}" text-anchor="middle">${percent(value, 0)}</text>`);
+
+  const rows = clients.map((c, i) => {
+    const top = i * rowHeight;
+    const y = top + (narrow ? 34 : 18);
+    const textY = narrow ? top + 17 : y + 5;
+    const start = x(margin(c.first));
+    const end = x(margin(c.latest));
+    const color = c.change > 0 ? BLUE : RED;
+    return `<g tabindex="0" aria-label="${safe(c.name)}: ${percent(margin(c.first))} to ${percent(margin(c.latest))}">
+      <rect x="0" y="${top}" width="${width}" height="${rowHeight}" fill="transparent"/>
+      <text x="0" y="${textY}">${safe(c.name)}</text>
+      <text x="${width}" y="${textY}" text-anchor="end">${points(c.change)}</text>
+      <line x1="${start}" x2="${end}" y1="${y}" y2="${y}" stroke="${color}" stroke-width="3"/>
+      <circle cx="${start}" cy="${y}" r="5.5" fill="var(--bg)" stroke="${GREY}" stroke-width="2"/>
+      <circle cx="${end}" cy="${y}" r="7" fill="${color}" stroke="var(--bg)" stroke-width="2"/>
+    </g>`;
+  });
+
+  const describe = (y) => `${y.year}: ${percent(margin(y))} margin on ${money(y.revenue)}`;
+  const tooltips = clients.map((c) => `${safe(c.name)}<br>${describe(c.first)}<br>${describe(c.latest)}`);
+  showChart(box, height, "First and latest profit margin for each of 12 clients", [...grid, ...rows].join(""), tooltips);
+}
+
+// field is "revenue" or "profit"
+function drawBars(id, field) {
+  const box = byId(id);
+  const { years } = clients[byId("client").value];
+  const values = years.map((y) => y[field]);
+  const highest = Math.max(0, ...values);
+  const lowest = Math.min(0, ...values);
+  const height = 230;
+  const top = 24;
+  const bottom = lowest < 0 ? 48 : 26; // leaves room for labels under losses
+  const y = (value) => top + ((highest - value) / (highest - lowest)) * (height - top - bottom);
+  const column = box.clientWidth / years.length;
+  const barWidth = Math.min(64, column - 10);
+
+  const bars = years.map((year, i) => {
+    const value = year[field];
+    const barTop = Math.min(y(value), y(0));
+    const barHeight = Math.max(1, Math.abs(y(value) - y(0)));
+    const middle = (i + 0.5) * column;
+    const look = year.projected
+      ? `fill="none" stroke="${GREY}" stroke-width="2" stroke-dasharray="5 4"`
+      : `fill="${value < 0 ? RED : BLUE}"`;
+    return `<g>
+      <rect x="${i * column}" y="0" width="${column}" height="${height}" fill="transparent"/>
+      <rect x="${middle - barWidth / 2}" y="${barTop}" width="${barWidth}" height="${barHeight}" rx="3" ${look}/>
+      <text x="${middle}" y="${value < 0 ? barTop + barHeight + 17 : barTop - 7}" text-anchor="middle">${money(value)}</text>
+      <text class="m" x="${middle}" y="${height - 6}" text-anchor="middle">${year.year}</text>
+    </g>`;
+  });
+
+  const zeroLine = `<line x1="0" x2="${box.clientWidth}" y1="${y(0)}" y2="${y(0)}" stroke="${GREY}"/>`;
+  const tooltips = years.map((year) => `${year.year}${year.projected ? " projected" : ""}
+    <br>Revenue ${money(year.revenue)}<br>Profit ${money(year.profit)}<br>Margin ${percent(margin(year))}`);
+  showChart(box, height, `${field} by year`, bars.join("") + zeroLine, tooltips);
+}
+
+function drawClient() {
+  drawBars("rev", "revenue");
+  drawBars("pro", "profit");
+}
+
+function fillClientMenu() {
+  const menu = byId("client");
+  menu.innerHTML = clients.map((c, i) => `<option value="${i}">${safe(c.name)}</option>`).join("");
+  menu.value = clients.findIndex((c) => c.name === "Malek Service Company");
+  menu.addEventListener("change", drawClient);
+}
+
+function showTools() {
+  const most = Math.max(...tools.map((t) => t.roles));
+  byId("tools").innerHTML = tools.map((t) => `<div class="bar"><span>${t.name}</span>
+    <div><i class="${t.team}" style="width:${(t.roles / most) * 85}%"></i>${t.roles}</div></div>`).join("");
+}
+
+function fillTable() {
+  byId("tbl").tBodies[0].innerHTML = clients.map((c) => {
+    const cells = [
+      `<a href="${c.url}">${safe(c.name)}</a>`,
+      `${c.first.year}–${c.latest.year}`,
+      money(c.first.revenue),
+      money(c.latest.revenue),
+      percent(c.growth, 0),
+      percent(margin(c.first)),
+      percent(margin(c.latest)),
+      points(c.change),
+    ];
+    return `<tr>${cells.map((cell) => `<td>${cell}</td>`).join("")}</tr>`;
+  }).join("");
+}
+
+showHeadlines();
+showProjections();
+fillClientMenu();
+showTools();
+fillTable();
+
+// Draws the charts now, and again whenever the page changes width
+let lastWidth = 0;
+new ResizeObserver(([entry]) => {
+  if (entry.contentRect.width === lastWidth) return;
+  lastWidth = entry.contentRect.width;
+  drawMargins();
+  drawClient();
+}).observe(byId("dumb"));
+</script></body></html>
