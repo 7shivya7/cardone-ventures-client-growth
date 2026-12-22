@@ -32,5 +32,7 @@ def tools():
 
 html = (ROOT / "src" / "template.html").read_text(encoding="utf-8")
 html = html.replace("/*DATA*/", json.dumps(clients())).replace("/*TOOLS*/", json.dumps(tools()))
-(ROOT / "index.html").write_text(html, encoding="utf-8")
+# newline="\n" keeps the file identical on Windows, Mac and Linux
+with open(ROOT / "index.html", "w", newline="\n", encoding="utf-8") as f:
+    f.write(html)
 print("Wrote index.html")
