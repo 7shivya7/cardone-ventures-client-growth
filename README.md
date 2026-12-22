@@ -55,7 +55,7 @@ The page works offline. It only uses the internet to load its font, and without 
 
 The company picked these clients to feature, so they aren't a typical sample. I used the numbers as published and couldn't audit them. They also can't tell me how much of the growth came from working with Cardone Ventures.
 
-The case studies round their figures, so margins are approximate. The recommendations are my opinion. The idea that marketing and finance data sit apart is a guess from the job descriptions, not something I could confirm. Job postings also come and go, so those links may stop working.
+The case studies round their figures, so margins are approximate. Three clients (Acker Bradbury, Aquatica and Lavender) moved by less than half a point, which is too small to call. Leaving them out, five went up and four went down, so the main finding holds. The recommendations are my opinion. The idea that marketing and finance data sit apart is a guess from the job descriptions, not something I could confirm. Job postings also come and go, so those links may stop working.
 
 Sources: [case studies](https://cardoneventures.com/case-studies/savy-sons-llc/) and the job board linked from their [careers page](https://cardoneventures.com/careers/). This is my own analysis, not a Cardone Ventures publication.
 

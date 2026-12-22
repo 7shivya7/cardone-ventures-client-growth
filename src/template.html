@@ -1,50 +1,124 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cardone Ventures client growth</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
 <style>
 /* STYLES */
-</style></head><body>
+</style>
+</head>
+<body>
 <header>
-<h1>Every client grew revenue. Half also widened their margin.</h1>
-<p><span>I wanted to know how much of the growth in Cardone Ventures' client stories turned into profit. Twelve of the case studies share yearly revenue and profit, so I put them side by side.</span></p>
-<div class="kpi" id="kpi"></div>
-<h2>Profit margin, first to latest reported year</h2>
-<div class="key"><span><i style="border:2px solid var(--mut)"></i>First year</span><span><i style="background:var(--up)"></i>Latest year, margin up</span><span><i style="background:var(--down)"></i>Latest year, margin down</span></div>
-<div class="plot" id="dumb"></div>
-<p class="note">Profit divided by revenue. Projected 2023 figures are left out. First and latest years differ by client and are in the table below. Hover or tap a row for details.</p>
+  <h1>Every client grew revenue. Half also widened their margin.</h1>
+  <p><span>I wanted to know how much of the growth in Cardone Ventures' client stories turned into profit. Twelve of the case studies share yearly revenue and profit, so I put them side by side.</span></p>
+  <div class="kpi" id="headlines"></div>
+  <h2>Profit margin, first to latest reported year</h2>
+  <div class="key">
+    <span><i style="border:2px solid var(--mut)"></i>First year</span>
+    <span><i style="background:var(--up)"></i>Latest year, margin up</span>
+    <span><i style="background:var(--down)"></i>Latest year, margin down</span>
+  </div>
+  <div class="plot" id="margins"></div>
+  <p class="note">Profit divided by revenue. Projected 2023 figures are left out. Changes under half a point are too small to call, so read those three clients as flat. First and latest years differ by client and are in the table below. Hover or tap a row for details.</p>
 </header>
 
-<section class="soft"><h2>Look at one client</h2>
-<p><span>Pick a client to see how revenue and profit moved each year. I start with Malek Service Company because its revenue more than doubled while profit went up and down.</span></p>
-<p><label for="client">Client </label><select id="client"></select></p>
-<div class="key"><span><i class="sq" style="background:var(--up)"></i>Reported</span><span><i class="sq" style="background:var(--down)"></i>Reported loss</span><span><i class="sq" style="border:2px dashed var(--mut)"></i>Projected by the case study</span></div>
-<div class="two"><div><h3>Revenue</h3><div class="plot" id="rev"></div></div><div><h3>Profit</h3><div class="plot" id="pro"></div></div></div>
+<section class="soft">
+  <h2>Look at one client</h2>
+  <p><span>Pick a client to see how revenue and profit moved each year. I start with Malek Service Company because its revenue more than doubled while profit went up and down.</span></p>
+  <p><label for="client">Client </label><select id="client"></select></p>
+  <div class="key">
+    <span><i class="sq" style="background:var(--up)"></i>Reported</span>
+    <span><i class="sq" style="background:var(--down)"></i>Reported loss</span>
+    <span><i class="sq" style="border:2px dashed var(--mut)"></i>Projected by the case study</span>
+  </div>
+  <div class="two">
+    <div>
+      <h3>Revenue</h3>
+      <div class="plot" id="revenue"></div>
+    </div>
+    <div>
+      <h3>Profit</h3>
+      <div class="plot" id="profit"></div>
+    </div>
+  </div>
 </section>
 
-<section><h2>The 2023 projections expect margin to double</h2>
-<p><span>Eleven of the 12 case studies include a 2023 projection. Added up, they expect 27% more revenue and 2.6 times the profit in one year. That is a big jump, and I couldn't find on these pages how 2023 turned out.</span></p>
-<div class="kpi" id="proj" style="margin-bottom:0"></div></section>
+<section>
+  <h2>The 2023 projections expect margin to double</h2>
+  <p><span>Eleven of the 12 case studies include a 2023 projection. Added up, they expect 27% more revenue and 2.6 times the profit in one year. That is a big jump, and I couldn't find on these pages how 2023 turned out.</span></p>
+  <div class="kpi" id="projections" style="margin-bottom:0"></div>
+</section>
 
-<section class="soft"><h2>What I'd recommend</h2>
-<div class="recs">
-<article><h3>Show margin beside revenue on every client scorecard</h3><p>Six of the 12 clients grew revenue while their margin slipped. Three of those ended at a loss or within three points of zero. You wouldn't see that if you only looked at revenue.</p><p class="mut">I'd start with a monthly view for each client, with a flag when margin falls two months in a row.</p></article>
-<article><h3>Compare the 2023 projections with what happened</h3><p>I'd like to know how close these plans came. If the actual numbers are strong, they would also make better case studies than the projections do.</p><p class="mut">I'd start by collecting 2023 to 2025 actuals for these 11 clients, then publishing the ones they approve.</p></article>
-<article><h3>Use one template for client results</h3><p>The growth percentages cover five different time windows, so I couldn't compare clients until I recalculated them. Also, 78 of the 90 case study pages show no client details.</p><p class="mut">I'd start by picking one time window and one formula, then filling in or hiding the empty pages.</p></article>
-<article><h3>Connect marketing data to finance data</h3><p>The open marketing and sales roles mention HubSpot, Google Analytics and Databox. The finance roles mention NetSuite, SQL and Power BI. No role mentions tools from both groups, so I'm guessing the data sits apart too.</p><p class="mut">I'd start by agreeing on what counts as a lead, a client, revenue and margin, then matching clients between HubSpot and NetSuite.</p></article>
-</div></section>
+<section class="soft">
+  <h2>What I'd recommend</h2>
+  <div class="recs">
+    <article>
+      <h3>Show margin beside revenue on every client scorecard</h3>
+      <p>Six of the 12 clients grew revenue while their margin slipped. Three of those ended at a loss or within three points of zero. You wouldn't see that if you only looked at revenue.</p>
+      <p class="mut">I'd start with a monthly view for each client, with a flag when margin falls two months in a row.</p>
+    </article>
+    <article>
+      <h3>Compare the 2023 projections with what happened</h3>
+      <p>I'd like to know how close these plans came. If the actual numbers are strong, they would also make better case studies than the projections do.</p>
+      <p class="mut">I'd start by collecting 2023 to 2025 actuals for these 11 clients, then publishing the ones they approve.</p>
+    </article>
+    <article>
+      <h3>Use one template for client results</h3>
+      <p>The growth percentages cover five different time windows, so I couldn't compare clients until I recalculated them. Also, 78 of the 90 case study pages show no client details.</p>
+      <p class="mut">I'd start by picking one time window and one formula, then filling in or hiding the empty pages.</p>
+    </article>
+    <article>
+      <h3>Connect marketing data to finance data</h3>
+      <p>The open marketing and sales roles mention HubSpot, Google Analytics and Databox. The finance roles mention NetSuite, SQL and Power BI. No role mentions tools from both groups, so I'm guessing the data sits apart too.</p>
+      <p class="mut">I'd start by agreeing on what counts as a lead, a client, revenue and margin, then matching clients between HubSpot and NetSuite.</p>
+    </article>
+  </div>
+</section>
 
-<section><h2>Tools named in the 16 open roles</h2>
-<p><span>I also checked the job board to see which tools the teams use. This is how many job descriptions mention each one.</span></p>
-<div class="key"><span><i class="sq" style="background:var(--up)"></i>Marketing and sales roles</span><span><i class="sq" style="background:var(--mut)"></i>Finance and strategy roles</span></div>
-<div id="tools"></div></section>
+<section>
+  <h2>Tools named in the 16 open roles</h2>
+  <p><span>I also checked the job board to see which tools the teams use. This is how many job descriptions mention each one.</span></p>
+  <div class="key">
+    <span><i class="sq" style="background:var(--up)"></i>Marketing and sales roles</span>
+    <span><i class="sq" style="background:var(--mut)"></i>Finance and strategy roles</span>
+  </div>
+  <div id="tools"></div>
+</section>
 
-<section class="soft"><h2>All 12 clients</h2><div class="scroll" tabindex="0" role="region" aria-label="Client table"><table id="tbl"><thead><tr><th>Client</th><th>Years</th><th>First revenue</th><th>Latest revenue</th><th>Growth a year</th><th>First margin</th><th>Latest margin</th><th>Change, points</th></tr></thead><tbody></tbody></table></div></section>
+<section class="soft">
+  <h2>All 12 clients</h2>
+  <div class="scroll" tabindex="0" role="region" aria-label="Client table">
+    <table id="results">
+      <thead>
+        <tr>
+          <th>Client</th>
+          <th>Years</th>
+          <th>First revenue</th>
+          <th>Latest revenue</th>
+          <th>Growth a year</th>
+          <th>First margin</th>
+          <th>Latest margin</th>
+          <th>Change, points</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
 
-<footer><h2>What to keep in mind</h2>
-<p><span>The company picked these 12 clients to feature, so they aren't a typical sample. I used the numbers as published and couldn't audit them. They also can't tell me how much of the growth came from working with Cardone Ventures.</span></p>
-<p><span>Growth a year is the compound rate from first to latest reported year. Christensen Automotive ends in 2021 because the business was sold in 2022.</span></p>
-<p><span>Sources: <a href="https://cardoneventures.com/case-studies/savy-sons-llc/">Cardone Ventures case studies</a> (each client name in the table links to its page) and the <a href="https://cardoneventures.com/careers/">Cardone Ventures job board</a>, both read on December 21, 2026. This is my own analysis, not a Cardone Ventures publication.</span></p></footer>
+<footer>
+  <h2>What to keep in mind</h2>
+  <p><span>The company picked these 12 clients to feature, so they aren't a typical sample. I used the numbers as published and couldn't audit them. They also can't tell me how much of the growth came from working with Cardone Ventures.</span></p>
+  <p><span>Growth a year is the compound rate from first to latest reported year. Christensen Automotive ends in 2021 because the business was sold in 2022.</span></p>
+  <p><span>Sources: <a href="https://cardoneventures.com/case-studies/savy-sons-llc/">Cardone Ventures case studies</a> (each client name in the table links to its page) and the <a href="https://cardoneventures.com/careers/">Cardone Ventures job board</a>, both read on December 21, 2026. This is my own analysis, not a Cardone Ventures publication.</span></p>
+</footer>
+
 <script>
+/* DATA */
+
 /* SCRIPT */
-</script></body></html>
+</script>
+</body>
+</html>

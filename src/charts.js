@@ -1,5 +1,4 @@
-const clients = /* CLIENTS */;
-const tools = /* TOOLS */;
+// build.py adds the data above this script, as two lists called clients and tools
 
 const BLUE = "var(--up)";
 const RED = "var(--down)";
@@ -47,7 +46,7 @@ function showNumbers(id, items) {
 function showHeadlines() {
   const before = sum(clients.map((c) => c.first.revenue));
   const after = sum(clients.map((c) => c.latest.revenue));
-  showNumbers("kpi", [
+  showNumbers("headlines", [
     [`${(after / before).toFixed(1)}×`, `combined revenue, from ${money(before)} to ${money(after)}`],
     [percent(median(clients.map((c) => c.growth)), 0), "median revenue growth a year"],
     [`${clients.filter((c) => c.change > 0).length} of ${clients.length}`, "clients with a higher margin than when they started"],
@@ -61,7 +60,7 @@ function showProjections() {
   const before = add(group.map((c) => c.latest));
   const after = add(group.map((c) => c.projection));
   const higher = group.filter((c) => margin(c.projection) > margin(c.latest));
-  showNumbers("proj", [
+  showNumbers("projections", [
     [`${money(before.revenue)} to ${money(after.revenue)}`, "revenue, 2022 reported to 2023 projected"],
     [`${money(before.profit)} to ${money(after.profit)}`, "profit"],
     [`${percent(margin(before))} to ${percent(margin(after))}`, "combined margin"],
@@ -92,7 +91,7 @@ function showChart(box, height, label, shapes, tooltips) {
 }
 
 function drawMargins() {
-  const box = byId("dumb");
+  const box = byId("margins");
   const width = box.clientWidth;
   const narrow = width < 620; // on a phone, names sit above the lines
   const left = narrow ? 8 : 285;
@@ -124,12 +123,12 @@ function drawMargins() {
 
   const describe = (y) => `${y.year}: ${percent(margin(y))} margin on ${money(y.revenue)}`;
   const tooltips = clients.map((c) => `${safe(c.name)}<br>${describe(c.first)}<br>${describe(c.latest)}`);
-  showChart(box, height, "First and latest profit margin for each of 12 clients", [...grid, ...rows].join(""), tooltips);
+  showChart(box, height, "First and latest profit margin for each client", [...grid, ...rows].join(""), tooltips);
 }
 
-// field is "revenue" or "profit"
-function drawBars(id, field) {
-  const box = byId(id);
+// field is "revenue" or "profit", which is also the id of the chart's box
+function drawBars(field) {
+  const box = byId(field);
   const { years } = clients[byId("client").value];
   const values = years.map((y) => y[field]);
   const highest = Math.max(0, ...values);
@@ -164,8 +163,8 @@ function drawBars(id, field) {
 }
 
 function drawClient() {
-  drawBars("rev", "revenue");
-  drawBars("pro", "profit");
+  drawBars("revenue");
+  drawBars("profit");
 }
 
 function fillClientMenu() {
@@ -182,7 +181,7 @@ function showTools() {
 }
 
 function fillTable() {
-  byId("tbl").tBodies[0].innerHTML = clients.map((c) => {
+  byId("results").tBodies[0].innerHTML = clients.map((c) => {
     const cells = [
       `<a href="${c.url}">${safe(c.name)}</a>`,
       `${c.first.year}–${c.latest.year}`,
@@ -210,4 +209,4 @@ new ResizeObserver(([entry]) => {
   lastWidth = entry.contentRect.width;
   drawMargins();
   drawClient();
-}).observe(byId("dumb"));
+}).observe(byId("margins"));

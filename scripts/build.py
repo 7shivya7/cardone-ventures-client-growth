@@ -27,13 +27,12 @@ def read_source(name):
     return (ROOT / "src" / name).read_text(encoding="utf-8").strip()
 
 
-script = read_source("charts.js")
-script = script.replace("/* CLIENTS */", json.dumps(get_clients()))
-script = script.replace("/* TOOLS */", json.dumps(get_tools()))
+data = f"const clients = {json.dumps(get_clients())};\nconst tools = {json.dumps(get_tools())};"
 
 page = read_source("template.html")
 page = page.replace("/* STYLES */", read_source("style.css"))
-page = page.replace("/* SCRIPT */", script)
+page = page.replace("/* DATA */", data)
+page = page.replace("/* SCRIPT */", read_source("charts.js"))
 
 # newline="\n" keeps the file identical on Windows, Mac and Linux
 with open(ROOT / "index.html", "w", newline="\n", encoding="utf-8") as f:

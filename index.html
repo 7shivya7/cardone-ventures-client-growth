@@ -1,5 +1,8 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cardone Ventures client growth</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
 <style>
@@ -310,50 +313,119 @@ th:first-child, td:first-child {
     -webkit-print-color-adjust: exact;
   }
 }
-</style></head><body>
+</style>
+</head>
+<body>
 <header>
-<h1>Every client grew revenue. Half also widened their margin.</h1>
-<p><span>I wanted to know how much of the growth in Cardone Ventures' client stories turned into profit. Twelve of the case studies share yearly revenue and profit, so I put them side by side.</span></p>
-<div class="kpi" id="kpi"></div>
-<h2>Profit margin, first to latest reported year</h2>
-<div class="key"><span><i style="border:2px solid var(--mut)"></i>First year</span><span><i style="background:var(--up)"></i>Latest year, margin up</span><span><i style="background:var(--down)"></i>Latest year, margin down</span></div>
-<div class="plot" id="dumb"></div>
-<p class="note">Profit divided by revenue. Projected 2023 figures are left out. First and latest years differ by client and are in the table below. Hover or tap a row for details.</p>
+  <h1>Every client grew revenue. Half also widened their margin.</h1>
+  <p><span>I wanted to know how much of the growth in Cardone Ventures' client stories turned into profit. Twelve of the case studies share yearly revenue and profit, so I put them side by side.</span></p>
+  <div class="kpi" id="headlines"></div>
+  <h2>Profit margin, first to latest reported year</h2>
+  <div class="key">
+    <span><i style="border:2px solid var(--mut)"></i>First year</span>
+    <span><i style="background:var(--up)"></i>Latest year, margin up</span>
+    <span><i style="background:var(--down)"></i>Latest year, margin down</span>
+  </div>
+  <div class="plot" id="margins"></div>
+  <p class="note">Profit divided by revenue. Projected 2023 figures are left out. Changes under half a point are too small to call, so read those three clients as flat. First and latest years differ by client and are in the table below. Hover or tap a row for details.</p>
 </header>
 
-<section class="soft"><h2>Look at one client</h2>
-<p><span>Pick a client to see how revenue and profit moved each year. I start with Malek Service Company because its revenue more than doubled while profit went up and down.</span></p>
-<p><label for="client">Client </label><select id="client"></select></p>
-<div class="key"><span><i class="sq" style="background:var(--up)"></i>Reported</span><span><i class="sq" style="background:var(--down)"></i>Reported loss</span><span><i class="sq" style="border:2px dashed var(--mut)"></i>Projected by the case study</span></div>
-<div class="two"><div><h3>Revenue</h3><div class="plot" id="rev"></div></div><div><h3>Profit</h3><div class="plot" id="pro"></div></div></div>
+<section class="soft">
+  <h2>Look at one client</h2>
+  <p><span>Pick a client to see how revenue and profit moved each year. I start with Malek Service Company because its revenue more than doubled while profit went up and down.</span></p>
+  <p><label for="client">Client </label><select id="client"></select></p>
+  <div class="key">
+    <span><i class="sq" style="background:var(--up)"></i>Reported</span>
+    <span><i class="sq" style="background:var(--down)"></i>Reported loss</span>
+    <span><i class="sq" style="border:2px dashed var(--mut)"></i>Projected by the case study</span>
+  </div>
+  <div class="two">
+    <div>
+      <h3>Revenue</h3>
+      <div class="plot" id="revenue"></div>
+    </div>
+    <div>
+      <h3>Profit</h3>
+      <div class="plot" id="profit"></div>
+    </div>
+  </div>
 </section>
 
-<section><h2>The 2023 projections expect margin to double</h2>
-<p><span>Eleven of the 12 case studies include a 2023 projection. Added up, they expect 27% more revenue and 2.6 times the profit in one year. That is a big jump, and I couldn't find on these pages how 2023 turned out.</span></p>
-<div class="kpi" id="proj" style="margin-bottom:0"></div></section>
+<section>
+  <h2>The 2023 projections expect margin to double</h2>
+  <p><span>Eleven of the 12 case studies include a 2023 projection. Added up, they expect 27% more revenue and 2.6 times the profit in one year. That is a big jump, and I couldn't find on these pages how 2023 turned out.</span></p>
+  <div class="kpi" id="projections" style="margin-bottom:0"></div>
+</section>
 
-<section class="soft"><h2>What I'd recommend</h2>
-<div class="recs">
-<article><h3>Show margin beside revenue on every client scorecard</h3><p>Six of the 12 clients grew revenue while their margin slipped. Three of those ended at a loss or within three points of zero. You wouldn't see that if you only looked at revenue.</p><p class="mut">I'd start with a monthly view for each client, with a flag when margin falls two months in a row.</p></article>
-<article><h3>Compare the 2023 projections with what happened</h3><p>I'd like to know how close these plans came. If the actual numbers are strong, they would also make better case studies than the projections do.</p><p class="mut">I'd start by collecting 2023 to 2025 actuals for these 11 clients, then publishing the ones they approve.</p></article>
-<article><h3>Use one template for client results</h3><p>The growth percentages cover five different time windows, so I couldn't compare clients until I recalculated them. Also, 78 of the 90 case study pages show no client details.</p><p class="mut">I'd start by picking one time window and one formula, then filling in or hiding the empty pages.</p></article>
-<article><h3>Connect marketing data to finance data</h3><p>The open marketing and sales roles mention HubSpot, Google Analytics and Databox. The finance roles mention NetSuite, SQL and Power BI. No role mentions tools from both groups, so I'm guessing the data sits apart too.</p><p class="mut">I'd start by agreeing on what counts as a lead, a client, revenue and margin, then matching clients between HubSpot and NetSuite.</p></article>
-</div></section>
+<section class="soft">
+  <h2>What I'd recommend</h2>
+  <div class="recs">
+    <article>
+      <h3>Show margin beside revenue on every client scorecard</h3>
+      <p>Six of the 12 clients grew revenue while their margin slipped. Three of those ended at a loss or within three points of zero. You wouldn't see that if you only looked at revenue.</p>
+      <p class="mut">I'd start with a monthly view for each client, with a flag when margin falls two months in a row.</p>
+    </article>
+    <article>
+      <h3>Compare the 2023 projections with what happened</h3>
+      <p>I'd like to know how close these plans came. If the actual numbers are strong, they would also make better case studies than the projections do.</p>
+      <p class="mut">I'd start by collecting 2023 to 2025 actuals for these 11 clients, then publishing the ones they approve.</p>
+    </article>
+    <article>
+      <h3>Use one template for client results</h3>
+      <p>The growth percentages cover five different time windows, so I couldn't compare clients until I recalculated them. Also, 78 of the 90 case study pages show no client details.</p>
+      <p class="mut">I'd start by picking one time window and one formula, then filling in or hiding the empty pages.</p>
+    </article>
+    <article>
+      <h3>Connect marketing data to finance data</h3>
+      <p>The open marketing and sales roles mention HubSpot, Google Analytics and Databox. The finance roles mention NetSuite, SQL and Power BI. No role mentions tools from both groups, so I'm guessing the data sits apart too.</p>
+      <p class="mut">I'd start by agreeing on what counts as a lead, a client, revenue and margin, then matching clients between HubSpot and NetSuite.</p>
+    </article>
+  </div>
+</section>
 
-<section><h2>Tools named in the 16 open roles</h2>
-<p><span>I also checked the job board to see which tools the teams use. This is how many job descriptions mention each one.</span></p>
-<div class="key"><span><i class="sq" style="background:var(--up)"></i>Marketing and sales roles</span><span><i class="sq" style="background:var(--mut)"></i>Finance and strategy roles</span></div>
-<div id="tools"></div></section>
+<section>
+  <h2>Tools named in the 16 open roles</h2>
+  <p><span>I also checked the job board to see which tools the teams use. This is how many job descriptions mention each one.</span></p>
+  <div class="key">
+    <span><i class="sq" style="background:var(--up)"></i>Marketing and sales roles</span>
+    <span><i class="sq" style="background:var(--mut)"></i>Finance and strategy roles</span>
+  </div>
+  <div id="tools"></div>
+</section>
 
-<section class="soft"><h2>All 12 clients</h2><div class="scroll" tabindex="0" role="region" aria-label="Client table"><table id="tbl"><thead><tr><th>Client</th><th>Years</th><th>First revenue</th><th>Latest revenue</th><th>Growth a year</th><th>First margin</th><th>Latest margin</th><th>Change, points</th></tr></thead><tbody></tbody></table></div></section>
+<section class="soft">
+  <h2>All 12 clients</h2>
+  <div class="scroll" tabindex="0" role="region" aria-label="Client table">
+    <table id="results">
+      <thead>
+        <tr>
+          <th>Client</th>
+          <th>Years</th>
+          <th>First revenue</th>
+          <th>Latest revenue</th>
+          <th>Growth a year</th>
+          <th>First margin</th>
+          <th>Latest margin</th>
+          <th>Change, points</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
 
-<footer><h2>What to keep in mind</h2>
-<p><span>The company picked these 12 clients to feature, so they aren't a typical sample. I used the numbers as published and couldn't audit them. They also can't tell me how much of the growth came from working with Cardone Ventures.</span></p>
-<p><span>Growth a year is the compound rate from first to latest reported year. Christensen Automotive ends in 2021 because the business was sold in 2022.</span></p>
-<p><span>Sources: <a href="https://cardoneventures.com/case-studies/savy-sons-llc/">Cardone Ventures case studies</a> (each client name in the table links to its page) and the <a href="https://cardoneventures.com/careers/">Cardone Ventures job board</a>, both read on December 21, 2026. This is my own analysis, not a Cardone Ventures publication.</span></p></footer>
+<footer>
+  <h2>What to keep in mind</h2>
+  <p><span>The company picked these 12 clients to feature, so they aren't a typical sample. I used the numbers as published and couldn't audit them. They also can't tell me how much of the growth came from working with Cardone Ventures.</span></p>
+  <p><span>Growth a year is the compound rate from first to latest reported year. Christensen Automotive ends in 2021 because the business was sold in 2022.</span></p>
+  <p><span>Sources: <a href="https://cardoneventures.com/case-studies/savy-sons-llc/">Cardone Ventures case studies</a> (each client name in the table links to its page) and the <a href="https://cardoneventures.com/careers/">Cardone Ventures job board</a>, both read on December 21, 2026. This is my own analysis, not a Cardone Ventures publication.</span></p>
+</footer>
+
 <script>
 const clients = [{"name": "Certified Fleet Services", "url": "https://cardoneventures.com/case-studies/certified-fleet-services/", "years": [{"year": 2019, "revenue": 3200000, "profit": 498000, "projected": false}, {"year": 2020, "revenue": 3490000, "profit": 901000, "projected": false}, {"year": 2021, "revenue": 4850000, "profit": 665000, "projected": false}, {"year": 2022, "revenue": 7340000, "profit": 871000, "projected": false}, {"year": 2023, "revenue": 9400000, "profit": 1600000, "projected": true}]}, {"name": "Aquatica Pools and Spas", "url": "https://cardoneventures.com/case-studies/aquatica-pools-and-spas/", "years": [{"year": 2019, "revenue": 3000000, "profit": 491000, "projected": false}, {"year": 2020, "revenue": 8500000, "profit": 807000, "projected": false}, {"year": 2021, "revenue": 20100000, "profit": 1300000, "projected": false}, {"year": 2022, "revenue": 25300000, "profit": 4100000, "projected": false}, {"year": 2023, "revenue": 27000000, "profit": 7700000, "projected": true}]}, {"name": "MetrixData360", "url": "https://cardoneventures.com/case-studies/metrixdata360/", "years": [{"year": 2020, "revenue": 1300000, "profit": -130000, "projected": false}, {"year": 2021, "revenue": 2700000, "profit": 428000, "projected": false}, {"year": 2022, "revenue": 3600000, "profit": 856000, "projected": false}, {"year": 2023, "revenue": 7500000, "profit": 2700000, "projected": true}]}, {"name": "Malek Service Company", "url": "https://cardoneventures.com/case-studies/malek-service-company/", "years": [{"year": 2019, "revenue": 6100000, "profit": 57000, "projected": false}, {"year": 2020, "revenue": 6500000, "profit": -107000, "projected": false}, {"year": 2021, "revenue": 12700000, "profit": 275000, "projected": false}, {"year": 2022, "revenue": 14600000, "profit": -558000, "projected": false}, {"year": 2023, "revenue": 17700000, "profit": 407000, "projected": true}]}, {"name": "General Air Conditioning & Plumbing", "url": "https://cardoneventures.com/case-studies/general-air-conditioning-plumbing/", "years": [{"year": 2021, "revenue": 11200000, "profit": -113000, "projected": false}, {"year": 2022, "revenue": 12900000, "profit": 640000, "projected": false}, {"year": 2023, "revenue": 15000000, "profit": 1600000, "projected": true}]}, {"name": "Elkhorn Lawn Care", "url": "https://cardoneventures.com/case-studies/elkhorn-lawn-care/", "years": [{"year": 2019, "revenue": 2500000, "profit": 108000, "projected": false}, {"year": 2020, "revenue": 2700000, "profit": 153000, "projected": false}, {"year": 2021, "revenue": 3400000, "profit": 208000, "projected": false}, {"year": 2022, "revenue": 4200000, "profit": 485000, "projected": false}, {"year": 2023, "revenue": 8000000, "profit": 1000000, "projected": true}]}, {"name": "Silver Lining Herbal Equine Supplements", "url": "https://cardoneventures.com/case-studies/silver-lining-herbal-equine-supplements/", "years": [{"year": 2020, "revenue": 2900000, "profit": 556000, "projected": false}, {"year": 2021, "revenue": 3400000, "profit": 453000, "projected": false}, {"year": 2022, "revenue": 3300000, "profit": 503000, "projected": false}, {"year": 2023, "revenue": 5000000, "profit": 840000, "projected": true}]}, {"name": "Savy & Sons", "url": "https://cardoneventures.com/case-studies/savy-sons-llc/", "years": [{"year": 2019, "revenue": 2800000, "profit": -12200, "projected": false}, {"year": 2020, "revenue": 4300000, "profit": 346600, "projected": false}, {"year": 2021, "revenue": 4650000, "profit": 266800, "projected": false}, {"year": 2022, "revenue": 7130000, "profit": 1070000, "projected": false}, {"year": 2023, "revenue": 12300000, "profit": 3400000, "projected": true}]}, {"name": "Precision Landscaping and Irrigation", "url": "https://cardoneventures.com/case-studies/precision-landscaping-and-irrigation/", "years": [{"year": 2019, "revenue": 1100000, "profit": 100000, "projected": false}, {"year": 2020, "revenue": 1600000, "profit": 199000, "projected": false}, {"year": 2021, "revenue": 3100000, "profit": 488000, "projected": false}, {"year": 2022, "revenue": 4300000, "profit": 653000, "projected": false}, {"year": 2023, "revenue": 5200000, "profit": 655000, "projected": true}]}, {"name": "Christensen Automotive", "url": "https://cardoneventures.com/case-studies/christensen-automotive/", "years": [{"year": 2019, "revenue": 4400000, "profit": 299000, "projected": false}, {"year": 2020, "revenue": 7100000, "profit": 350000, "projected": false}, {"year": 2021, "revenue": 13900000, "profit": -608000, "projected": false}]}, {"name": "Acker Bradbury Construction", "url": "https://cardoneventures.com/case-studies/acker-bradbury-construction/", "years": [{"year": 2020, "revenue": 8600000, "profit": -258000, "projected": false}, {"year": 2021, "revenue": 18200000, "profit": 295000, "projected": false}, {"year": 2022, "revenue": 18700000, "profit": -481000, "projected": false}, {"year": 2023, "revenue": 22100000, "profit": 1400000, "projected": true}]}, {"name": "Lavender Landscape Design Co.", "url": "https://cardoneventures.com/case-studies/lavender-landscape-design-co/", "years": [{"year": 2019, "revenue": 410000, "profit": 10000, "projected": false}, {"year": 2020, "revenue": 3600000, "profit": 15000, "projected": false}, {"year": 2021, "revenue": 6600000, "profit": -35000, "projected": false}, {"year": 2022, "revenue": 7200000, "profit": 151000, "projected": false}, {"year": 2023, "revenue": 8200000, "profit": 240000, "projected": true}]}];
 const tools = [{"name": "HubSpot", "team": "marketing", "roles": 5}, {"name": "Google Analytics", "team": "marketing", "roles": 3}, {"name": "Databox", "team": "marketing", "roles": 2}, {"name": "Excel", "team": "finance", "roles": 4}, {"name": "SQL", "team": "finance", "roles": 2}, {"name": "Python", "team": "finance", "roles": 2}, {"name": "Power BI, Tableau or Looker", "team": "finance", "roles": 2}, {"name": "NetSuite", "team": "finance", "roles": 2}];
+
+// build.py adds the data above this script, as two lists called clients and tools
 
 const BLUE = "var(--up)";
 const RED = "var(--down)";
@@ -401,7 +473,7 @@ function showNumbers(id, items) {
 function showHeadlines() {
   const before = sum(clients.map((c) => c.first.revenue));
   const after = sum(clients.map((c) => c.latest.revenue));
-  showNumbers("kpi", [
+  showNumbers("headlines", [
     [`${(after / before).toFixed(1)}×`, `combined revenue, from ${money(before)} to ${money(after)}`],
     [percent(median(clients.map((c) => c.growth)), 0), "median revenue growth a year"],
     [`${clients.filter((c) => c.change > 0).length} of ${clients.length}`, "clients with a higher margin than when they started"],
@@ -415,7 +487,7 @@ function showProjections() {
   const before = add(group.map((c) => c.latest));
   const after = add(group.map((c) => c.projection));
   const higher = group.filter((c) => margin(c.projection) > margin(c.latest));
-  showNumbers("proj", [
+  showNumbers("projections", [
     [`${money(before.revenue)} to ${money(after.revenue)}`, "revenue, 2022 reported to 2023 projected"],
     [`${money(before.profit)} to ${money(after.profit)}`, "profit"],
     [`${percent(margin(before))} to ${percent(margin(after))}`, "combined margin"],
@@ -446,7 +518,7 @@ function showChart(box, height, label, shapes, tooltips) {
 }
 
 function drawMargins() {
-  const box = byId("dumb");
+  const box = byId("margins");
   const width = box.clientWidth;
   const narrow = width < 620; // on a phone, names sit above the lines
   const left = narrow ? 8 : 285;
@@ -478,12 +550,12 @@ function drawMargins() {
 
   const describe = (y) => `${y.year}: ${percent(margin(y))} margin on ${money(y.revenue)}`;
   const tooltips = clients.map((c) => `${safe(c.name)}<br>${describe(c.first)}<br>${describe(c.latest)}`);
-  showChart(box, height, "First and latest profit margin for each of 12 clients", [...grid, ...rows].join(""), tooltips);
+  showChart(box, height, "First and latest profit margin for each client", [...grid, ...rows].join(""), tooltips);
 }
 
-// field is "revenue" or "profit"
-function drawBars(id, field) {
-  const box = byId(id);
+// field is "revenue" or "profit", which is also the id of the chart's box
+function drawBars(field) {
+  const box = byId(field);
   const { years } = clients[byId("client").value];
   const values = years.map((y) => y[field]);
   const highest = Math.max(0, ...values);
@@ -518,8 +590,8 @@ function drawBars(id, field) {
 }
 
 function drawClient() {
-  drawBars("rev", "revenue");
-  drawBars("pro", "profit");
+  drawBars("revenue");
+  drawBars("profit");
 }
 
 function fillClientMenu() {
@@ -536,7 +608,7 @@ function showTools() {
 }
 
 function fillTable() {
-  byId("tbl").tBodies[0].innerHTML = clients.map((c) => {
+  byId("results").tBodies[0].innerHTML = clients.map((c) => {
     const cells = [
       `<a href="${c.url}">${safe(c.name)}</a>`,
       `${c.first.year}–${c.latest.year}`,
@@ -564,5 +636,7 @@ new ResizeObserver(([entry]) => {
   lastWidth = entry.contentRect.width;
   drawMargins();
   drawClient();
-}).observe(byId("dumb"));
-</script></body></html>
+}).observe(byId("margins"));
+</script>
+</body>
+</html>
