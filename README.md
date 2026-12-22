@@ -63,7 +63,7 @@ Sources: [case studies](https://cardoneventures.com/case-studies/savy-sons-llc/)
 
 If you use this code or refer to this project, please credit me and link back here:
 
-> Shivya (7shivya7). *Cardone Ventures client growth*. 2026. https://github.com/7shivya7/cardone-ventures-client-growth
+> Shivya Kalra (7shivya7). *Cardone Ventures client growth*. 2026. https://github.com/7shivya7/cardone-ventures-client-growth
 
 You can also copy a citation from **Cite this repository** on the GitHub page.
 
