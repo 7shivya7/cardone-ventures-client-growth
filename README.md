@@ -23,7 +23,7 @@ Everything comes from public pages, read on December 21, 2026 and checked again 
 - **Libraries:** none. The Python scripts use the standard library, and the charts are plain JavaScript and SVG
 - **Data format:** CSV
 - **Platform:** a static web page that runs in any modern browser, with the code on GitHub
-- **Tools:** Google Chrome to read the source pages and make the PDF, Git for version control, and Google Fonts for the Literata typeface
+- **Tools:** Google Chrome to read the source pages and make the PDF, Git for version control, GitHub Actions for automatic checks, and Google Fonts for the Literata typeface
 
 ## Run it yourself
 
@@ -46,6 +46,8 @@ The page works offline. It only uses the internet to load its font, and without 
 ## Check my results
 
 `scripts/check_results.py` recalculates the headline numbers and the figures in the written text from the CSV files, and stops if one doesn't match. `scripts/check_data.py` looks for mistakes in the CSV files themselves, such as a missing source page or years out of order. To check the data itself, follow the source link on any row. The company can change its pages at any time, so they may not match my copy later.
+
+GitHub Actions runs both checks after every push, then rebuilds the page and confirms it matches the saved one.
 
 ## How I calculated things
 
