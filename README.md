@@ -32,6 +32,7 @@ You need Python 3.8 or newer. There is nothing else to install.
 ```
 git clone https://github.com/7shivya7/cardone-ventures-client-growth.git
 cd cardone-ventures-client-growth
+python3 scripts/check_data.py
 python3 scripts/check_results.py
 python3 scripts/build.py
 ```
@@ -44,7 +45,7 @@ The page works offline. It only uses the internet to load its font, and without 
 
 ## Check my results
 
-`scripts/check_results.py` recalculates the headline numbers and the figures in the written text from the CSV files, and stops if one doesn't match. To check the data itself, follow the source link on any row. The company can change its pages at any time, so they may not match my copy later.
+`scripts/check_results.py` recalculates the headline numbers and the figures in the written text from the CSV files, and stops if one doesn't match. `scripts/check_data.py` looks for mistakes in the CSV files themselves, such as a missing source page or years out of order. To check the data itself, follow the source link on any row. The company can change its pages at any time, so they may not match my copy later.
 
 ## How I calculated things
 
